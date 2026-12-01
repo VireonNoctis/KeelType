@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "duration": {
+    "instant": 0,
+    "keyPress": 80,
+    "candidate": 110,
+    "control": 120,
+    "panel": 160,
+    "screen": 200
+  },
+  "easing": {
+    "standard": "cubic-bezier(0.2, 0, 0, 1)",
+    "enter": "cubic-bezier(0, 0, 0.2, 1)",
+    "exit": "cubic-bezier(0.4, 0, 1, 1)"
+  },
+  "reducedMotion": {
+    "durationScale": 0,
+    "transforms": false,
+    "continuous": false
+  }
+}

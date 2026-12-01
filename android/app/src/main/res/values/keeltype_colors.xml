@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kt_canvas">#F5F5F3</color>
+    <color name="kt_surface">#FFFFFF</color>
+    <color name="kt_surface_raised">#ECECE9</color>
+    <color name="kt_key">#FFFFFF</color>
+    <color name="kt_ink">#151715</color>
+    <color name="kt_ink_muted">#686D68</color>
+    <color name="kt_ink_disabled">#9A9E99</color>
+    <color name="kt_line">#D9DDD8</color>
+    <color name="kt_focus">#414943</color>
+    <color name="kt_selection">#DDE3DD</color>
+    <color name="kt_success">#42634D</color>
+    <color name="kt_warning">#795D2F</color>
+    <color name="kt_danger">#8B4141</color>
+    <color name="kt_inverse">#151715</color>
+    <color name="kt_inverse_ink">#FFFFFF</color>
+</resources>

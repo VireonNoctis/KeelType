@@ -1,4 +1,3 @@
-
 name: CI
 
 on:
@@ -15,14 +14,48 @@ concurrency:
 
 jobs:
   validate:
-    name: KeelType repository contract
+    name: Repository, web and Android builds
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 30
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Validate repository configuration, documentation and diagrams
+      - name: Validate repository contracts and generated resources
         run: python3 scripts/validate.py
+
+      - name: Run design token tests
+        run: python3 -m unittest discover -s scripts/tests -v
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+
+      - name: Build React workbench
+        working-directory: web
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npm run build
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Android API 37
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0"
+
+      - name: Download and verify Gradle 9.9.1
+        run: |
+          curl --fail --location --silent --show-error https://services.gradle.org/distributions/gradle-9.9.1-bin.zip --output "$RUNNER_TEMP/gradle.zip"
+          echo "d8a18a7a841dd5df825d35a685fad6f2d7f12ac0c280e57b67c27b4a520ba228  $RUNNER_TEMP/gradle.zip" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+
+      - name: Assemble Android debug application
+        run: "$RUNNER_TEMP/gradle-9.9.1/bin/gradle" -p android :app:assembleDebug --no-daemon

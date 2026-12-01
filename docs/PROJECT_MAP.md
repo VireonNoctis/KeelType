@@ -8,7 +8,7 @@ This is the canonical map for future KeelType files. It is a target, not a reque
 
 ## Current repository state
 
-Today the repository contains root engineering policy, CI and issue templates, original SVGs, product and architecture documentation, ADRs and a Python contract validator. It does not yet contain runnable Android, React, Kotlin relay or language-pack projects.
+The repository now contains the documentation baseline, shared token/motion source, Python design generator, React + TypeScript workbench and native Android application/settings shell. The IME service, language engine, authenticated companion, Kotlin relay and language-pack runtime are still future phases.
 
 ## Target root
 
@@ -26,7 +26,8 @@ KeelType/
 ├── .github/                 CI, security automation and contribution templates
 ├── AGENTS.md                Binding product and engineering rules
 ├── README.md                Product entry point
-└── scripts/validate.py      Repository contract checks
+├── scripts/validate.py      Repository contract checks
+└── scripts/generate_design.py Cross-platform token generator
 ```
 
 ## Android source map
@@ -57,6 +58,8 @@ android/
 │   └── src/androidTest/         Instrumented and IME tests
 ├── build.gradle.kts
 ├── settings.gradle.kts
+├── gradle/
+│   └── wrapper/gradle-wrapper.properties
 └── gradle/libs.versions.toml
 ```
 

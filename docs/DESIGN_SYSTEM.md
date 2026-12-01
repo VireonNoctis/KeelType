@@ -1,6 +1,6 @@
 # Design system
 
-- Status: visual direction accepted; implementation not started
+- Status: Phase 1 foundations implemented; production keyboard styling pending
 - Direction: premium monochrome, Nothing-inspired, with Lemegeton v3 interaction and component craft
 - Last reviewed: 2026-12-01
 
@@ -23,7 +23,7 @@ React + TypeScript is a core design tool. It does not render the live Android ke
 
 ## Single source of truth
 
-Author shared values in design/tokens/ and design/motion/. The workbench reads them; a build-time generator creates Android resources and web CSS variables.
+Author shared values in `design/tokens/tokens.json` and `design/motion/motion.json`. The workbench reads the generated web CSS; `scripts/generate_design.py` creates Android resources and web CSS variables.
 
 - Never hand-maintain matching token values in multiple runtimes.
 - Generated resources are outputs, not another source of truth.
@@ -76,7 +76,7 @@ Rules:
 
 ## React visual workbench
 
-The workbench is an engineering tool, not a marketing microsite. It includes a token editor, component gallery, interactive keyboard studio, layout and device previews, motion lab, accessibility review and visual regression snapshots. Previews use synthetic data only.
+The workbench is an engineering tool, not a marketing microsite. The initial implementation includes a component gallery, interactive keyboard studio, layout/device previews, motion lab and token inspection. Previews use synthetic data only. Token editing, automated accessibility reports and visual regression snapshots remain future work.
 
 Three.js/WebGL/WebGPU may be explored in the workbench for isolated visual experiments only when they materially improve a prototype. Such effects must be lazy, pause while hidden, respect reduced motion and fall back to static/CSS. They are never dependencies of the IME, Android settings or per-key path.
 

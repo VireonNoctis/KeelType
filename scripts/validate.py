@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -14,6 +15,11 @@ CONFIG_FILES = (
     ".devcontainer/devcontainer.json",
     ".vscode/extensions.json",
     ".vscode/settings.json",
+    "design/tokens/tokens.json",
+    "design/tokens/tokens.schema.json",
+    "design/motion/motion.json",
+    "web/package.json",
+    "web/tsconfig.app.json",
 )
 REQUIRED_FILES = (
     "README.md",
@@ -42,7 +48,12 @@ REQUIRED_FILES = (
     "docs/DECISIONS/0002-mandatory-encryption.md",
     "docs/DECISIONS/0003-free-product.md",
     "docs/DECISIONS/0004-small-footprint.md",
-    "docs/DECISIONS/0005-local-first-language-engine.md",
+    "docs/DECISIONS/0005-local-first-language-engine.md",\n    "docs/DECISIONS/0007-toolchain.md",
+    "design/tokens/tokens.json",\n    "design/tokens/tokens.schema.json",\n    "design/motion/motion.json",
+    "web/tsconfig.app.json",
+    "android/app/src/main/kotlin/dev/keeltype/app/MainActivity.kt",
+    "android/app/src/main/res/values/styles.xml",
+    "android/app/src/main/res/drawable/kt_settings_card.xml",\n    "scripts/generate_design.py",\n    "web/package.json",\n    "web/src/main.tsx",\n    "web/src/studio/App.tsx",\n    "web/src/generated/tokens.css",\n    "android/settings.gradle.kts",\n    "android/app/build.gradle.kts",\n    "android/app/src/main/AndroidManifest.xml",\n    "android/app/src/main/res/values/keeltype_colors.xml",\n    "android/app/src/main/res/values/keeltype_dimensions.xml",
 )
 REQUIRED_SVGS = (
     "assets/keeltype-architecture.svg",
@@ -138,6 +149,27 @@ def validate_product_contract() -> list[str]:
         for phrase in phrases:
             if phrase.casefold() not in content.casefold():
                 errors.append(f"{relative_path}: product contract is missing {phrase!r}")
+    return errors
+
+
+def validate_design_generation() -> list[str]:\n    result = subprocess.run(\n        [sys.executable, str(ROOT / "scripts/generate_design.py"), "--check"],\n        cwd=ROOT, capture_output=True, text=True, check=False,\n    )\n    if result.returncode == 0:\n        return []\n    detail = result.stderr.strip() or result.stdout.strip() or "unknown generator error"\n    return [f"design token generation check failed: {detail}"]\n\n\ndef validate_android_resources() -> list[str]:
+    errors: list[str] = []
+    paths = (
+        "android/app/src/main/res/values/keeltype_colors.xml",
+        "android/app/src/main/res/values/keeltype_dimensions.xml",
+        "android/app/src/main/res/values/styles.xml",
+        "android/app/src/main/res/drawable/kt_settings_card.xml",
+    )
+    for relative_path in paths:
+        try:
+            root = ET.parse(ROOT / relative_path).getroot()
+        except (OSError, ET.ParseError) as exc:
+            errors.append(f"{relative_path}: invalid Android resource XML ({exc})")
+            continue
+        for element in root.iter():
+            name = element.attrib.get("name")
+            if name and relative_path.endswith(("keeltype_colors.xml", "keeltype_dimensions.xml")) and not re.fullmatch(r"[a-z][a-z0-9_]*", name):
+                errors.append(f"{relative_path}: invalid Android resource name {name!r}")
     return errors
 
 

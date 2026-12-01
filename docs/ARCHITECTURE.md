@@ -1,6 +1,6 @@
 # Architecture
 
-- Status: target architecture; implementation not started
+- Status: Phase 1 foundations implemented; IME and sync implementation pending
 - Last reviewed: 2026-12-01
 
 ## System overview
@@ -44,9 +44,9 @@ Feature-specific files stay near their owner. The editor adapter does not know h
 
 ## Web design workbench and companion
 
-The separate React + TypeScript application includes a token-driven component system, interactive keyboard prototypes, responsive phone/tablet/foldable previews, motion/reduced-motion preview, icon/typography/contrast/focus review and public documentation. Optional authenticated routes manage device pairing, sync state, revocation and recovery guidance.
+The separate React + TypeScript application currently contains a token-driven workbench, interactive keyboard prototypes, responsive phone/tablet/foldable previews, motion/reduced-motion controls, component states and token inspection. Authenticated device-management routes remain future work.
 
-The workbench uses synthetic preview text only. It cannot attach to Android InputConnection, read the device clipboard, receive messages or decrypt personal records. Shared token data is consumed by React and transformed to native Android resources at build time.
+The workbench uses synthetic preview text only. It cannot attach to Android InputConnection, read the device clipboard, receive messages or decrypt personal records. Shared token data is consumed by React and transformed to native Android resources by `scripts/generate_design.py`; CI checks generated output for drift.
 
 The production Android keyboard, onboarding and settings remain native Kotlin. No React Native, WebView, browser engine or remote page is part of the IME process.
 

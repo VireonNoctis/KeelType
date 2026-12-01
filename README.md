@@ -11,7 +11,7 @@ KeelType is **free for everyone**. There are no subscriptions, paid tiers, premi
   <figcaption>Separate runtimes. One local-first product. The relay never receives plaintext typing data.</figcaption>
 </figure>
 
-> **Project status:** specification and architecture baseline. The repository does not yet contain a runnable Android app, web companion or relay service. The documents below define what will be built; they are not claims that those features already exist.
+ > **Project status:** Phase 0 documentation is complete. Phase 1 foundations now include a React visual workbench and native Android settings shell; the keyboard IME, language engine, companion account features and relay are not implemented yet.
 
 ## Product commitments
 
@@ -62,7 +62,7 @@ The keyboard must remain useful when the companion, relay or network is unavaila
 
 ## Repository setup
 
-This is currently a documentation-first repository. Follow [the implementation setup plan](docs/PROJECT_SETUP.md) before introducing build files or application source. Do not invent build, test or release commands before their corresponding projects exist.
+See [Android setup](android/README.md), [web workbench](web/README.md) and [the implementation checklist](docs/PROJECT_SETUP.md). Generate shared design outputs with `python3 scripts/generate_design.py`; verify them with `python3 scripts/generate_design.py --check`.
 
 The current repository contract check is:
 

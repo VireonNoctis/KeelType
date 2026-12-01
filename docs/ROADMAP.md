@@ -1,6 +1,6 @@
 # Roadmap
 
-- Status: documentation baseline complete; product implementation not started
+- Status: Phase 1 implementation in progress; Phase 0 documentation baseline complete
 - Last reviewed: 2026-12-01
 
 A phase is complete only when source, tests, device evidence and release documentation support the claim.
@@ -22,9 +22,24 @@ A phase is complete only when source, tests, device evidence and release documen
 
 ## Phase 1 — Shared visual system and app shells
 
-Build shared tokens and motion rules, React/TypeScript visual workbench, component gallery and interactive keyboard previews. Generate native Android design resources. Create the single Android app module, settings shell and Kotlin relay skeleton only after its protocol boundary is selected.
+**Implementation delivered; final build verification remains open.**
 
-**Gate:** reproducible builds; web and native token output agree; no web runtime in the IME.
+- [x] Canonical monochrome colour, spacing, radius, typography and key geometry tokens.
+- [x] Versioned motion and reduced-motion contract.
+- [x] Python generator for web CSS and native Android resources.
+- [x] React + TypeScript workbench with interactive QWERTY/QWERTZ/AZERTY previews.
+- [x] Phone, tablet and foldable preview modes with RTL and reduced-motion controls.
+- [x] Component gallery for keys, candidates, toolbar, focus and disabled states.
+- [x] Motion lab and token inspection.
+- [x] Native Android application module and settings shell.
+- [x] API 26 minimum / API 37 compile and target configuration.
+- [x] Repository validation checks generated token parity.
+- [ ] Commit and verify npm lockfile and Gradle wrapper.
+- [ ] Run React production build and Android debug build in CI.
+- [ ] Run browser accessibility and native device smoke checks.
+- [ ] Add relay only after the cryptographic protocol boundary is selected; intentionally deferred.
+
+**Gate:** reproducible builds; web and native token output agree; no web runtime in the IME; responsive and accessibility smoke checks pass.
 
 ## Phase 2 — Native IME and setup
 

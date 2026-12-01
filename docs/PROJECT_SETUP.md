@@ -1,6 +1,6 @@
 # Project setup and implementation checklist
 
-The repository currently contains documentation and validation tooling only. The destination tree is in [Project map](PROJECT_MAP.md). Do not create empty folders or invent build commands before the projects exist.
+The repository now contains the Phase 1 design source, React workbench and native Android settings shell. The destination tree is in [Project map](PROJECT_MAP.md). Continue adding only source-backed folders; do not create empty architecture shells.
 
 ## Product baseline
 
@@ -16,8 +16,8 @@ The repository currently contains documentation and validation tooling only. The
 
 ## Android foundation
 
-- [ ] Verify and select Android Gradle Plugin, Gradle, Kotlin and JDK versions.
-- [ ] Create one application module and final application ID/namespace.
+- [x] Select Android Gradle Plugin 9.6.0, Gradle 9.9.1, built-in Kotlin, JDK 17 and API 37 toolchain.
+- [x] Create one application module and application ID/namespace (`dev.keeltype.app`).
 - [ ] Register InputMethodService and native settings/onboarding activity.
 - [ ] Select minSdk/targetSdk using release rules.
 - [ ] Implement system settings handoff for enabling the IME.
@@ -38,7 +38,7 @@ The repository currently contains documentation and validation tooling only. The
 - [ ] Add contrast, focus, target-size and screen-reader review.
 - [ ] Generate Android resources and CSS variables from the same source.
 - [ ] Keep all preview input synthetic and isolated.
-- [ ] Add lint, typecheck, unit, accessibility and build checks.
+- [ ] Add and verify dependency lockfile, lint, typecheck, unit, accessibility and production build checks.
 
 ## Language assets
 
