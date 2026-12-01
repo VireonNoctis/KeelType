@@ -14,16 +14,18 @@ Phase 1 introduces independently built Android and web surfaces. Tool versions m
 - Use AGP's built-in Kotlin integration rather than adding a second Kotlin Android plugin.
 - Android compile SDK and target SDK 37; minimum SDK 26.
 - React 19.2.0 and TypeScript 5.9.3 with Vite 8.4.0, `@vitejs/plugin-react` 6.3.0 and Node.js 24.
-- Pin direct npm dependency versions exactly; commit the generated npm lockfile before treating web builds as reproducible.
-- The Gradle wrapper scripts/JAR must be generated and committed before treating Android builds as reproducible.
+- Tailwind CSS 4.3.5 and `@tailwindcss/vite` 4.3.5 are the only web styling system.
+- Three.js 0.187.0 is a lazy-loaded workbench-only visual dependency, never an Android dependency.
+- Direct npm dependency versions are exact; the generated `web/package-lock.json` is committed.
+- Gradle wrapper scripts/JAR and distribution checksum are committed and verified in CI.
 - Recheck upstream compatibility and security advisories during dependency updates.
 
 ## Consequences
 
-The selected Android plugin supports API 37 and requires at least Gradle 9.9.1; the project pins the current supported Gradle 9.9.1 and JDK 17. The current repository includes wrapper distribution configuration but not the generated wrapper executable/JAR. The web project pins direct dependencies but does not yet commit a package lock. Both build entry points are configured, but reproducible CI build gates remain open until those lock artifacts are committed and the builds pass.
+The project commits the npm package lock and Gradle wrapper scripts/JAR with a pinned distribution checksum. CI verifies `npm ci`, the TypeScript check, the React production build and Android debug assembly. API 37 remains the configured target; CI must move to API 37 when its stable SDK catalogue supports it.
 
 ## References
 
-- [Android Gradle Plugin 9.6.0 release notes](https://developer.android.com/build/releases/agp-9-6-0-release-notes)
+- [Android Gradle Plugin 9.6.0 release notes](https://developer.android.com/build/releases/agp-9-5-0-release-notes)
 - [Kotlin built-in integration](https://developer.android.com/build/migrate-to-built-in-kotlin)
 - [Vite 8 documentation](https://vite.dev/guide/)
