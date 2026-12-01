@@ -106,7 +106,7 @@ def validate_product_contract() -> list[str]:
         "README.md": (
             "free for everyone",
             "end-to-end encryption",
-            "does not yet contain a runnable",
+            "Phase 0 documentation is complete",
         ),
         "docs/PRODUCT_SPEC.md": (
             "Always free",
