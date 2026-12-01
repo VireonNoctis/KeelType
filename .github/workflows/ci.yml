@@ -34,10 +34,18 @@ jobs:
         with:
           node-version: 24
 
-      - name: Build React workbench
+      - name: Generate npm dependency lockfile
+        working-directory: web
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Install locked npm dependencies
+        working-directory: web
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Typecheck and build React workbench
         working-directory: web
         run: |
-          npm install --ignore-scripts --no-audit --no-fund
+          npm run typecheck
           npm run build
 
       - name: Set up JDK 17
@@ -58,6 +66,23 @@ jobs:
           echo "d8a18a7a841dd5df825d35a685fad6f2d7f12ac0c280e57b67c27b4a520ba228  $RUNNER_TEMP/gradle.zip" | sha256sum --check
           unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
 
+      - name: Generate Gradle wrapper files
+        run: |
+          "$RUNNER_TEMP/gradle-9.9.1/bin/gradle" -p android wrapper --gradle-version 9.9.1 --distribution-type bin --gradle-distribution-sha256-sum d8a18a7a841dd5df825d35a685fad6f2d7f12ac0c280e57b67c27b4a520ba228
+
       - name: Assemble Android debug application
         run: |
           "$RUNNER_TEMP/gradle-9.9.1/bin/gradle" -p android :app:assembleDebug --no-daemon -Pkeeltype.compileSdk=36 -Pkeeltype.targetSdk=36
+
+      - name: Upload generated lock and wrapper files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: phase-one-reproducibility-files
+          path: |
+            web/package-lock.json
+            android/gradlew
+            android/gradlew.bat
+            android/gradle/wrapper/gradle-wrapper.jar
+            android/gradle/wrapper/gradle-wrapper.properties
+          if-no-files-found: error
+          retention-days: 1
