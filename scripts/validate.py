@@ -20,8 +20,7 @@ CONFIG_FILES = (
     "design/motion/motion.json",
     "web/package.json",
     "web/tsconfig.app.json",
-    "web/vite.config.ts",
-)
+
 REQUIRED_FILES = (
     "README.md",
     "AGENTS.md",
@@ -61,6 +60,7 @@ REQUIRED_FILES = (
     "scripts/generate_design.py",
     "web/package.json",
     "web/src/main.tsx",
+    "web/vite.config.ts",
     "web/src/studio/App.tsx",
     "web/src/generated/theme.css",
     "web/src/studio/ThreeKeyScene.tsx",
@@ -146,6 +146,8 @@ def validate_product_contract() -> list[str]:
             "React + TypeScript",
             "reduced-motion",
             "Never request Google Fonts",
+            "Tailwind CSS",
+            "Three.js",
         ),
         "docs/DEVICE_SUPPORT.md": (
             "API 26",
