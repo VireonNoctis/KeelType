@@ -1,4 +1,3 @@
-
 # Architecture decision records
 
 This directory records decisions that affect more than one component, are costly to reverse or establish a security/product invariant.
@@ -13,7 +12,8 @@ This directory records decisions that affect more than one component, are costly
 | [0004](0004-small-footprint.md) | Accepted | Lightweight native base app with modular language packs. |
 | [0005](0005-local-first-language-engine.md) | Accepted | Typing intelligence runs locally and never sends editor content to a server. |
 | [0006](0006-visual-workbench.md) | Accepted | React powers the visual design workbench; production keyboard UI remains native. |
-| [0007](0007-toolchain.md) | Accepted | Pin the Phase 1 Android and web toolchain; lock artifacts remain a release gate. |
+| [0007](0007-toolchain.md) | Accepted | Pin the Phase 1 Android and web toolchain. |
+| [0008](0008-web-visual-stack.md) | Accepted | Tailwind CSS is the only web styling system; Three.js is isolated to workbench previews. |
 
 ## Record format
 
