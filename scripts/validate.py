@@ -20,6 +20,8 @@ CONFIG_FILES = (
     "design/motion/motion.json",
     "web/package.json",
     "web/tsconfig.app.json",
+    "web/vite.config.ts",
+)
 
 REQUIRED_FILES = (
     "README.md",
