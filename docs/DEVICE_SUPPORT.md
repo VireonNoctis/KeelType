@@ -19,7 +19,7 @@ These are planning values, not verified compatibility claims. Publish a supporte
 
 The baseline keyboard must support IME startup, text commit, QWERTY, core numeric/symbol layouts, email/URL/phone/password modes, shift, caps lock, space, backspace, punctuation, editor actions, local baseline language assets, encrypted preferences, TalkBack labels and non-gesture access to essential controls.
 
-Optional features require runtime checks, installed packs and explicit user choice. Never infer support from a device marketing name or API number alone.
+Optional features require runtime capability checks, installed packs and explicit user choice. Never infer support from a device marketing name or API number alone.
 
 ## Capability gates
 
