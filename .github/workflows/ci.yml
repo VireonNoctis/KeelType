@@ -58,4 +58,5 @@ jobs:
           unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
 
       - name: Assemble Android debug application
-        run: "$RUNNER_TEMP/gradle-9.9.1/bin/gradle" -p android :app:assembleDebug --no-daemon
+        run: |
+          "$RUNNER_TEMP/gradle-9.9.1/bin/gradle" -p android :app:assembleDebug --no-daemon
