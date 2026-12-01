@@ -1,6 +1,6 @@
 # Project map
 
-- Status: destination architecture map; implementation not started
+- Status: Phase 1 foundations implemented; later runtime features remain planned
 - Mapping reference: responsibility-first organisation from the Lemegeton v3 tree
 - Last reviewed: 2026-12-01
 
@@ -8,7 +8,7 @@ This is the canonical map for future KeelType files. It is a target, not a reque
 
 ## Current repository state
 
-The repository now contains the documentation baseline, shared token/motion source, Python design generator, React + TypeScript workbench and native Android application/settings shell. The IME service, language engine, authenticated companion, Kotlin relay and language-pack runtime are still future phases.
+The repository contains the documentation baseline, shared token/motion source, Python design generator, Tailwind-only React + TypeScript workbench, isolated Three.js preview and native Android application/settings shell. The IME service, language engine, authenticated companion, Kotlin relay and language-pack runtime are later phases.
 
 ## Target root
 
@@ -90,6 +90,9 @@ React is used for visual design and the companion. It is not embedded into the l
 ```text
 web/
 ├── src/
+│   ├── generated/              Generated Tailwind theme (do not hand edit)
+│   ├── studio/                 React workbench and lazy Three.js preview
+│   ├── main.tsx                Workbench entry point
 │   ├── app/                     Route entry points and page layouts
 │   ├── design-system/
 │   │   ├── components/          Reusable visual components
