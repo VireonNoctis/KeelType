@@ -13,7 +13,7 @@ Phase 1 introduces independently built Android and web surfaces. Tool versions m
 - Android Gradle Plugin 9.6.0 with Gradle 9.9.1 and JDK 17.
 - Use AGP's built-in Kotlin integration rather than adding a second Kotlin Android plugin.
 - Android compile SDK and target SDK 37; minimum SDK 26.
-- React 19.2.0 and TypeScript 5.9.3 with Vite 8.4.0 and Node.js 24.
+- React 19.2.0 and TypeScript 5.9.3 with Vite 8.4.0, `@vitejs/plugin-react` 6.3.0 and Node.js 24.
 - Pin direct npm dependency versions exactly; commit the generated npm lockfile before treating web builds as reproducible.
 - The Gradle wrapper scripts/JAR must be generated and committed before treating Android builds as reproducible.
 - Recheck upstream compatibility and security advisories during dependency updates.
