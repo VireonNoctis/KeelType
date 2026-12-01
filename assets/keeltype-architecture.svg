@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1160 560" role="img" aria-labelledby="architecture-title architecture-desc">
   <title id="architecture-title">KeelType system architecture</title>
-  <desc id="architecture-desc">The Android host editor connects to the native Kotlin keyboard. The Android application owns the input method, local language engine and encrypted on-device store. A separate React companion manages devices. A Kotlin relay stores and forwards end-to-end encrypted envelopes without decryption keys or typed text.</desc>
+  <desc id="architecture-desc">The Android host editor connects to the native Kotlin keyboard. The Android application owns the input method, local language engine and encrypted on-device store. A separate React web application provides a synthetic-data visual workbench and optional device companion. A Kotlin relay stores and forwards end-to-end encrypted envelopes without decryption keys or typed text.</desc>
   <defs>
     <marker id="arch-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
       <path d="M0 0 L6 3 L0 6" fill="none" stroke="#66736c" stroke-width="1.2"/>
@@ -51,10 +51,10 @@
   <rect x="677" y="112" width="182" height="136" rx="6" fill="#f3f5f3" stroke="#bdc5c0"/>
   <rect x="692" y="126" width="50" height="18" rx="2" fill="#e6e8ed"/>
   <text x="717" y="139" text-anchor="middle" fill="#525c6f" font-size="9" font-family="ui-monospace, monospace">WEB</text>
-  <text x="692" y="174" fill="#252c28" font-size="14" font-weight="650" font-family="system-ui, sans-serif">React companion</text>
-  <text x="692" y="194" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Device pairing and management</text>
-  <text x="692" y="211" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">No typed content or plaintext keys</text>
-  <text x="692" y="231" fill="#66706b" font-size="9" font-family="ui-monospace, monospace">SEPARATE WEB RUNTIME</text>
+  <text x="692" y="174" fill="#252c28" font-size="14" font-weight="650" font-family="system-ui, sans-serif">React web app</text>
+  <text x="692" y="194" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Design workbench and device tools</text>
+  <text x="692" y="211" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Synthetic previews · no typed content</text>
+  <text x="692" y="231" fill="#66706b" font-size="9" font-family="ui-monospace, monospace">STUDIO + COMPANION</text>
 
   <rect x="915" y="112" width="212" height="164" rx="6" fill="#f3f5f3" stroke="#bdc5c0"/>
   <rect x="930" y="126" width="50" height="18" rx="2" fill="#e6e8ed"/>

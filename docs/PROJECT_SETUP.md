@@ -1,93 +1,109 @@
-
 # Project setup and implementation checklist
 
-The repository currently contains the product specification and project tooling only. No Android, React or Kotlin server application has been created yet. Do not copy generic build commands into the documentation until the actual modules exist.
+The repository currently contains documentation and validation tooling only. The destination tree is in [Project map](PROJECT_MAP.md). Do not create empty folders or invent build commands before the projects exist.
 
-## Product and repository
+## Product baseline
 
-- [x] Repository named KeelType.
-- [x] Public description updated.
-- [x] Free/no-ads/no-premium policy documented.
-- [x] Product scope, privacy boundaries and feature catalogue established.
-- [x] Android, companion and relay responsibilities separated.
-- [ ] Choose and add a software licence.
-- [ ] Publish supported Android versions and device matrix.
-- [ ] Publish the project contact and private security reporting route.
+- [x] Always-free/no-ads/no-premium policy.
+- [x] Native Android IME, React visual workbench/companion and Kotlin relay boundaries.
+- [x] Comprehensive feature inventory and app navigation.
+- [x] User onboarding and Android keyboard activation flow.
+- [x] Target source map and file ownership.
+- [x] Monochrome visual language and motion rules.
+- [x] Proposed device support/capability fallback policy.
+- [ ] Select software licence and security reporting route.
+- [ ] Publish verified physical-device support matrix.
 
 ## Android foundation
 
-- [ ] Choose supported Android Gradle Plugin, Gradle wrapper, Kotlin and JDK versions using official compatibility matrices.
-- [ ] Create a single Android app module initially.
-- [ ] Register InputMethodService and settings activity.
-- [ ] Define minimum and target Android SDK based on feature support and distribution requirements.
-- [ ] Add native keyboard rendering, editor adapter and field policy.
-- [ ] Add unit and instrumented test setup.
-- [ ] Add a release size-reporting task.
-- [ ] Document debug, release, install and device-test commands from the real Gradle tasks.
+- [ ] Verify and select Android Gradle Plugin, Gradle, Kotlin and JDK versions.
+- [ ] Create one application module and final application ID/namespace.
+- [ ] Register InputMethodService and native settings/onboarding activity.
+- [ ] Select minSdk/targetSdk using release rules.
+- [ ] Implement system settings handoff for enabling the IME.
+- [ ] Implement system input-method picker and verify active method on return.
+- [ ] Implement editor/InputConnection adapter, field policy and lifecycle handling.
+- [ ] Build native QWERTY, symbols, shift, backspace, space and action keys.
+- [ ] Add JVM, instrumented and IME tests.
+- [ ] Add baseline size reporting and real build commands to docs.
+
+## Visual system and web workbench
+
+- [ ] Add shared token data under design/tokens/.
+- [ ] Add motion and reduced-motion data under design/motion/.
+- [ ] Build React + TypeScript workbench in web/.
+- [ ] Add keyboard and settings component gallery.
+- [ ] Add interactive layout prototypes and phone/tablet/foldable previews.
+- [ ] Add motion, RTL and reduced-motion previews.
+- [ ] Add contrast, focus, target-size and screen-reader review.
+- [ ] Generate Android resources and CSS variables from the same source.
+- [ ] Keep all preview input synthetic and isolated.
+- [ ] Add lint, typecheck, unit, accessibility and build checks.
 
 ## Language assets
 
-- [ ] Define versioned language-pack manifest and validation.
-- [ ] Choose pack source and review language-data licences.
-- [ ] Establish compressed and installed size budgets.
-- [ ] Build first offline dictionary without a remote inference path.
-- [ ] Add pack signature/hash verification and atomic install.
-- [ ] Add Unicode, RTL and code-switching test data.
+- [ ] Define versioned language-pack manifest.
+- [ ] Review pack sources, licences and attribution.
+- [ ] Define compressed/installed size limits.
+- [ ] Build first offline dictionary without remote inference.
+- [ ] Add pack signature/hash validation and atomic installation.
+- [ ] Test Unicode, grapheme, RTL and code-switching.
+- [ ] Gate models by memory, locale, storage and measured latency.
 
-## Local security
+## Privacy and security
 
-- [ ] Choose encrypted local storage after reviewing schema and migration requirements.
+- [ ] Choose encrypted local storage after schema review.
 - [ ] Design Keystore-backed key lifecycle.
 - [ ] Implement authenticated encryption with unique nonces and schema binding.
-- [ ] Test corruption, backup, restore, key invalidation and app-data deletion.
-- [ ] Test that sensitive fields never contribute data.
-- [ ] Verify logs, crash reports and diagnostics contain no typed content.
-- [ ] Independently review security-sensitive implementation.
+- [ ] Test corruption, backup, restore, key invalidation and deletion.
+- [ ] Test sensitive and unknown editor fields fail closed.
+- [ ] Verify logs/crash reports/diagnostics do not include typed content.
+- [ ] Review clipboard, voice, camera, media and search boundaries.
+- [ ] Obtain independent review of security-sensitive implementation.
 
-## Kotlin relay and synchronisation
+## Full keyboard capabilities
 
-- [ ] Choose a maintained, reviewed cryptographic protocol and implementation.
-- [ ] Specify pairing, identity verification and device revocation.
-- [ ] Implement ciphertext-only payload storage.
-- [ ] Specify bounded metadata and retention.
-- [ ] Implement replay protection, key epochs and conflict behaviour.
-- [ ] Add recovery and lost-device tests.
-- [ ] Obtain independent cryptographic review before public E2EE claims.
+- [ ] Add swipe input and editing gestures.
+- [ ] Add emoji/symbols, stickers and explicit GIF search.
+- [ ] Add clipboard, smart extraction, pinning and bounded encrypted history.
+- [ ] Add snippets and personal dictionary.
+- [ ] Add multilingual layouts, detection and code-switching.
+- [ ] Add one-handed, floating, split, tablet and foldable layouts.
+- [ ] Add explicit on-device voice input.
+- [ ] Add handwriting and stylus support.
+- [ ] Add local translation and writing tools.
+- [ ] Add Morse and other supported accessible input modes.
 
-## React companion
+## Relay and sync
 
-- [ ] Create a separate React + TypeScript application only when pairing/device-management work begins.
-- [ ] Select a package manager and commit the lockfile.
-- [ ] Build responsive accessible documentation and device-management views.
-- [ ] Ensure no typed content or decrypted local data is exposed to the web application.
-- [ ] Add production build, browser tests, 404, metadata and accessibility checks.
+- [ ] Choose maintained, independently reviewed crypto protocol/library.
+- [ ] Specify pairing, identity, revocation and key rotation.
+- [ ] Implement ciphertext-only envelopes and bounded metadata.
+- [ ] Add replay, ordering, conflict and expiry handling.
+- [ ] Implement recovery and lost-device tests.
+- [ ] Complete independent crypto review before public E2EE claims.
 
-## CI and release
+## Web companion
 
-- [x] Repository baseline configuration validator exists.
-- [x] GitHub Actions checks action pinning and repository JSON.
-- [ ] Add Gradle wrapper validation and Android build/test jobs after android/ exists.
-- [ ] Add companion lint, typecheck, tests and build after web/ exists.
-- [ ] Add relay tests and image/build checks after server/ exists.
-- [ ] Pin every GitHub Action to a full commit SHA.
+- [ ] Add public product/setup/accessibility/privacy/release pages.
+- [ ] Add device pairing and identity verification.
+- [ ] Add device list, safe labels, sync status and revocation.
+- [ ] Add recovery guidance and manual QR fallback.
+- [ ] Keep plaintext typed content and decrypted personal data out of web state.
+- [ ] Add 404, metadata, browser tests and accessibility checks.
+
+## Device and release gates
+
+- [ ] Add Gradle jobs after android/ exists.
+- [ ] Add web lint/typecheck/test/build after web/ exists.
+- [ ] Add relay tests after server/ exists.
+- [ ] Add token and pack validation.
 - [ ] Configure dependency review, secret scanning and push protection.
-- [ ] Establish signed reproducible release artifacts.
-- [ ] Add actual measured APK/AAB, language pack, latency, memory and battery reports.
-
-## Repository security
-
-- [ ] Enable private vulnerability reporting.
-- [ ] Protect main and require relevant checks once they exist.
-- [ ] Keep deployment credentials in a platform secret manager.
-- [ ] Audit every permission and external dependency.
-- [ ] Review language pack source, licence, provenance and integrity.
-- [ ] Never commit local user data, real recovery keys or production secrets.
+- [ ] Produce signed reproducible releases.
+- [ ] Test API 26–37, multiple OEMs, phones, tablets, foldables and low-memory devices.
+- [ ] Test RTL, TalkBack, Switch Access, font scaling and reduced motion.
+- [ ] Report actual APK/AAB, pack size, latency, memory and battery.
 
 ## Before the first implementation commit
 
-- [ ] Re-read AGENTS.md, product specification and relevant ADRs.
-- [ ] Choose toolchain versions and verify compatibility.
-- [ ] Create only directories that immediately contain real project files.
-- [ ] Add one runnable native input-method slice before broader features.
-- [ ] Add tests before marking any feature implemented.
-- [ ] Update architecture, setup and roadmap from the code that actually exists.
+Re-read AGENTS.md and product/security contracts; verify current Android and library docs; create only directories containing real source; implement one runnable native input-method slice with tests; and update architecture/setup/roadmap to match actual code.

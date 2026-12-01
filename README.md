@@ -23,7 +23,7 @@ KeelType is **free for everyone**. There are no subscriptions, paid tiers, premi
 - Sensitive fields disable learning and history.
 - No advertising, tracking, paid features, subscriptions or data monetisation.
 - Small base installation; dictionaries and advanced models are modular downloads.
-- A separate React + TypeScript companion handles device and synchronisation management. It is not in the keyboard input path.
+- A separate React + TypeScript web application contains the visual design workbench and optional companion. The workbench prototypes components, motion and device layouts; the companion handles documentation and device/synchronisation management. Neither is in the keyboard input path.
 
 ## Planned capabilities
 
@@ -34,7 +34,7 @@ A full keyboard experience is in scope: multilingual layouts, suggestions, autoc
 | Runtime | Technology | Responsibility |
 | --- | --- | --- |
 | Android application | Kotlin, Android SDK | Keyboard service, settings, local language engine, encrypted local data |
-| Companion web app | React, TypeScript | Device pairing and management, recovery guidance, documentation |
+| Web application | React, TypeScript | Visual design workbench, component prototypes, responsive previews, documentation, device pairing and management |
 | Sync relay | Kotlin server | Stores and delivers opaque encrypted envelopes; never decrypts them |
 | Language assets | Versioned data packs | Dictionaries, language metadata and optional on-device models |
 
@@ -42,6 +42,11 @@ The keyboard must remain useful when the companion, relay or network is unavaila
 
 ## Documentation
 
+- [Getting started](docs/GETTING_STARTED.md) — first launch, enabling KeelType and selecting it as the active keyboard.
+- [App map](docs/APP_MAP.md) — settings, keyboard toolbar and web surfaces.
+- [Project map](docs/PROJECT_MAP.md) — target folders, file ownership and dependency boundaries.
+- [Design system](docs/DESIGN_SYSTEM.md) — monochrome visual language, React workbench and animation rules.
+- [Device support](docs/DEVICE_SUPPORT.md) — Android versions, form factors and capability fallbacks.
 - [Product specification](docs/PRODUCT_SPEC.md) — goals, constraints and acceptance criteria.
 - [Feature catalogue](docs/FEATURE_CATALOG.md) — complete planned keyboard capabilities.
 - [Input pipeline](docs/INPUT_PIPELINE.md) — how a field is classified and text is processed.

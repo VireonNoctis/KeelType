@@ -16,6 +16,27 @@
 - [Secure clipboard handling](https://developer.android.com/privacy-and-security/risks/secure-clipboard-handling) — clipboard privacy and sensitive content handling.
 - [Copy and paste](https://developer.android.com/develop/ui/views/touch-and-input/copy-paste) — user-visible clipboard operations and sensitive-content metadata.
 
+## Public keyboard capability references
+
+These official product guides were checked on 2026-12-01 to construct the feature inventory. Availability varies by device, OS version, locale and installed language support; KeelType's own availability is determined by runtime capability checks.
+
+- [Keyboard setup](https://support.google.com/gboard/answer/6380730) — install, settings, languages and enabling input options.
+- [Keyboard use and language switching](https://support.google.com/gboard/answer/2842292) — layouts, emoji/GIF entry, cursor movement and handwriting entry.
+- [Suggestions and correction](https://support.google.com/gboard/answer/7068415) — suggestions, corrections and dictionary actions.
+- [Glide typing](https://support.google.com/gboard/answer/2811346) — continuous path typing.
+- [Clipboard smart paste](https://support.google.com/gboard/answer/10742542) — pinned clips and extracting useful parts of copied blocks.
+- [Theme, sound and vibration](https://support.google.com/gboard/answer/6102154) — themes, key sounds, vibration and emoji sizing.
+- [Inline search and sharing](https://support.google.com/gboard/answer/9058099) — explicit keyboard search and insertion of a result.
+- [Translate while typing](https://support.google.com/gboard/answer/7421372) — source/target language selection and preview before insertion.
+- [Advanced voice typing](https://support.google.com/gboard/answer/11197787) — punctuation, language detection and correction workflows on supported devices.
+- [Proofreading](https://support.google.com/gboard/answer/14164531) — proofreading and explicit correction/undo.
+- [Writing tools](https://support.google.com/gboard/answer/16515540) — proofread, rephrase, tone, shorten, elaborate and emoji suggestions.
+- [Morse input](https://support.google.com/gboard/answer/9011881) — alternate two-key input and Switch Access.
+- [Keyboard feature index](https://support.google.com/gboard) — current help categories and device-specific capabilities.
+- [Android keyboard listing](https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin) — published feature summary and supported-language examples.
+
+The public feature list changes. Re-check the relevant guide, model requirements and licensing constraints before implementation. Do not copy external branding, proprietary artwork or source assets.
+
 ## Android security
 
 - [Android Keystore system](https://developer.android.com/privacy-and-security/keystore) — non-exportable key storage and key-use restrictions.

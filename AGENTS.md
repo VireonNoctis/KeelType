@@ -835,7 +835,7 @@ These rules are additional to the engineering, security, accessibility, architec
 
 - KeelType is a complete, always-free keyboard. Do not add premium tiers, paid features, subscriptions, in-app purchases, advertisements, sponsored suggestions, ad identifiers, behavioural profiling or sale of user data.
 - The Android keyboard is native Kotlin and uses Android's input-method APIs. Do not place React, React Native or WebView in the keyboard runtime or per-key path.
-- React + TypeScript is a separate companion for public documentation and device management. It does not receive raw typed content or plaintext keys.
+- React + TypeScript is a separate web application with two responsibilities: the visual design workbench (tokens, components, interaction prototypes, responsive previews and motion specs) and the companion (public documentation, device pairing, device management and recovery). The workbench uses synthetic preview data only. Production Android keyboard, onboarding and settings UI remain native Kotlin. Neither web surface receives raw typed content, live editor context, decrypted personal records or plaintext keys.
 - The Kotlin relay transports opaque end-to-end encrypted envelopes. It does not decrypt or process editor text.
 - The keyboard works offline and without an account. Synchronisation is user-controlled, but encryption is not optional.
 - Personal data persisted by KeelType is encrypted at rest. Every personal-data sync payload is encrypted on the sending device and decrypted only on an authorised receiving device.

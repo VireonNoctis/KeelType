@@ -1,109 +1,69 @@
-
 # Roadmap
 
-- Status: planning baseline
+- Status: documentation baseline complete; product implementation not started
 - Last reviewed: 2026-12-01
 
-This roadmap describes the intended sequence. A phase is not complete because its documentation exists; completion requires implementation and evidence.
+A phase is complete only when source, tests, device evidence and release documentation support the claim.
 
-## Phase 0 — Product and architecture baseline
+## Phase 0 — Product and security contract
 
-**Current stage.**
+**Documentation baseline complete.**
 
-- [x] Establish product identity and free/no-advertising policy.
-- [x] Define native Android, React companion and Kotlin relay boundaries.
-- [x] Specify mandatory local encryption and mandatory E2EE for sync.
-- [x] Catalogue keyboard, language, accessibility and privacy capabilities.
-- [x] Define data-flow, sensitive-field and storage requirements.
-- [x] Define acceptance and release gates.
-- [ ] Select the exact Android SDK / Gradle / Kotlin versions at implementation start.
-- [ ] Select a cryptographic protocol/library after security review.
+- [x] Product identity and always-free policy.
+- [x] Local-first typing and mandatory encryption.
+- [x] Native Android, React design/companion and Kotlin relay boundaries.
+- [x] Feature inventory and application navigation.
+- [x] User onboarding and Android IME activation sequence.
+- [x] Destination source map and file ownership.
+- [x] Monochrome visual and motion direction.
+- [x] Proposed device support and fallback policy.
+- [ ] Select exact Android/web/server toolchains.
+- [ ] Select reviewed cryptographic protocol and storage implementation.
 
-## Phase 1 — Native foundation
+## Phase 1 — Shared visual system and app shells
 
-- Create the Android Gradle project and reproducible local/Codespaces setup.
-- Register a minimal InputMethodService correctly.
-- Implement lifecycle-safe editor and InputConnection adapters.
-- Build a stable keyboard surface with QWERTY, symbols, shift and action keys.
-- Add layout tests, device tests and input-session diagnostics that contain no content.
-- Establish baseline APK/AAB, memory, startup and latency measurements.
+Build shared tokens and motion rules, React/TypeScript visual workbench, component gallery and interactive keyboard previews. Generate native Android design resources. Create the single Android app module, settings shell and Kotlin relay skeleton only after its protocol boundary is selected.
 
-**Gate:** reliable basic text entry in representative editors, with no network or personal data persistence.
+**Gate:** reproducible builds; web and native token output agree; no web runtime in the IME.
 
-## Phase 2 — Core editing and language
+## Phase 2 — Native IME and setup
 
-- InputType-aware layouts and safe field policy.
-- Unicode/grapheme-safe editing and composition.
-- Local dictionaries, candidate bar, spell checking and conservative autocorrect.
-- Personal dictionary and encrypted preferences.
-- Multiple layouts and language switching.
-- Correction undo and cursor controls.
+Register InputMethodService; implement lifecycle-safe editor adapter; open Android settings to enable the keyboard; open system picker to select it; verify actual OS state; build native QWERTY, symbols, shift, backspace, space and editor actions; test text/email/number/password fields on API 26 and current API target.
 
-**Gate:** core typing is offline, robust and field-policy tested.
+**Gate:** user can install, enable, select and type; sensitive fields fail closed.
 
-## Phase 3 — Full input surface
+## Phase 3 — Core text and language
 
-- Swipe typing and configurable gestures.
-- Emoji and symbol search, recents and favourites.
-- Clipboard surface with explicit access and sensitive-item exclusion.
-- Snippets and shortcuts.
-- Tablet, foldable, one-handed, split and floating layouts.
-- Voice input with explicit on-device availability.
-- Stylus handwriting capabilities and local recognition.
-- Themes, haptics, sound and deeper customisation.
+Editor-aware layouts, Unicode-safe composition, local dictionary, candidates, spellcheck, conservative autocorrect, next-word prediction, correction undo, personal dictionary, encrypted preferences, language switching, initial RTL and non-Latin packs.
 
-**Gate:** optional features degrade independently and do not inflate base storage unnecessarily.
+**Gate:** core typing offline and low latency across editor types.
 
-## Phase 4 — Privacy and local security hardening
+## Phase 4 — Full keyboard surface
 
-- Encrypted local store and key lifecycle.
-- Sensitive-field and incognito enforcement.
-- Data clearing, import/export and recovery behaviour.
-- Permission review, log review and network capture.
-- Fuzzing of dictionary, pack and persistence boundaries.
-- Independent security review of local storage and data handling.
+Glide typing, cursor/selection tools, emoji and symbols, sticker/GIF panels, clipboard smart extraction and pinning, snippets, one-handed/floating/split/tablet/foldable layouts, toolbar customisation, theme and haptics.
 
-**Gate:** no plaintext personal persistence, no typed content telemetry and no fail-open storage path.
+**Gate:** optional features degrade independently and do not block typing.
 
-## Phase 5 — Kotlin relay and end-to-end sync
+## Phase 5 — Advanced local intelligence and accessibility
 
-- Select an audited protocol and implementation.
-- Implement pairing, identity verification and device management.
-- Implement ciphertext-only envelope storage and delivery.
-- Add replay protection, versioning, conflict resolution and bounded retention.
-- Implement revocation, key rotation and user-controlled recovery.
-- Add relay abuse controls and operational privacy documentation.
+On-device voice, punctuation and correction; handwriting/stylus; local translation and writing tools; Morse and alternate input; TalkBack, Switch Access, contrast, reduced motion and font scaling.
 
-**Gate:** independent cryptographic review and end-to-end tests pass before public E2EE claims.
+**Gate:** feature availability matrix is published; no cloud inference or unnecessary permissions.
 
-## Phase 6 — React companion
+## Phase 6 — Local encryption and privacy hardening
 
-- Build the separate responsive React + TypeScript web application.
-- Public documentation and release notes.
-- Device pairing and device list.
-- Sync state, conflicts, revocation and recovery guidance.
-- Accessible loading, offline, error and empty states.
-- Ensure no typed data reaches the companion.
+Encrypted store and key lifecycle, sensitive/incognito enforcement, retention, clear/export/recovery, permission review, log/network review, fuzzing and independent security review.
 
-**Gate:** browser bundle is separate from the keyboard and only handles management metadata and ciphertext transport.
+**Gate:** no plaintext personal persistence, typing telemetry or fail-open storage.
 
-## Phase 7 — Release readiness
+## Phase 7 — Relay and end-to-end sync
 
-- Supported Android version/device matrix.
-- Accessibility, localisation and RTL verification.
-- Reproducible signed releases and update process.
-- APK/AAB and language-pack size measurements.
-- Battery, memory and input latency benchmarks.
-- Privacy and security audit.
-- Public vulnerability reporting and support process.
-- Licence, attribution and language-pack provenance review.
-- Release notes and user-facing privacy documentation.
+Reviewed protocol, pairing and identity, ciphertext-only delivery, replay/version/conflict rules, retention, revocation, key rotation, recovery and relay abuse protection.
 
-**Gate:** all product, security, accessibility and performance acceptance criteria have evidence.
+**Gate:** independent cryptographic review and end-to-end tests before public E2EE claims.
 
-## Release discipline
+## Phase 8 — Companion and release readiness
 
-- No implementation phase is marked complete without a runnable artifact and tests.
-- Scope reductions require an explicit decision; never remove a privacy or security guarantee merely to meet a date.
-- Optional features must not compromise the core typing experience.
-- No paid or advertising features may be introduced in any phase.
+Public docs, device management and recovery UI; browser security and accessibility; physical device matrix across API levels/OEMs/form factors; languages, RTL, reproducible signed release, package size, latency, memory and battery reports.
+
+**Gate:** verified supported-device matrix, security review, accessibility evidence and release metrics.

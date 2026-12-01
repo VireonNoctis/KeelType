@@ -30,9 +30,9 @@ The app must be usable without registration, network access, the companion or a 
 
 ### React companion
 
-A separate React + TypeScript web application provides public documentation and, when synchronisation is enabled, a device-management and recovery interface. It may show device names, pairing state, sync status and opaque storage metadata. It must not receive the user's typed text or decrypted dictionary.
+A separate React + TypeScript web application owns two distinct surfaces: a visual design workbench for tokens, components, responsive previews and motion prototypes; and a companion for public documentation, optional pairing, device management and recovery. The workbench uses synthetic text only. The companion may show device names, pairing state, sync status and opaque storage metadata. Neither surface receives typed text, live editor context or decrypted personal records.
 
-The companion is not bundled into the Android keyboard and must not sit in the keystroke path.
+The web application is not bundled into the Android keyboard and must not sit in the keystroke path. Actual Android keyboard, onboarding and settings UI remain native Kotlin.
 
 ### Kotlin relay
 
@@ -45,8 +45,8 @@ A small Kotlin service transports and stores encrypted synchronisation envelopes
 1. User opens KeelType settings and reads a plain-language privacy summary.
 2. User enables the keyboard in Android system settings.
 3. User selects KeelType as the active input method.
-4. A guided check confirms layout, language and essential controls.
-5. No account, payment, microphone, contacts, location or network permission is required for basic typing.
+4. A guided check confirms layout, language and essential controls. The app opens Android-owned input-method settings for the user to enable KeelType, then opens the system input-method picker so the user can select it as the active keyboard.
+5. No account, payment, microphone, camera, contacts, location or network permission is required for basic typing. Optional permissions are requested only when the user starts the feature that needs them.
 
 ### Ordinary typing
 

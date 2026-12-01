@@ -20,6 +20,11 @@ REQUIRED_FILES = (
     "AGENTS.md",
     "docs/PRODUCT_SPEC.md",
     "docs/FEATURE_CATALOG.md",
+    "docs/GETTING_STARTED.md",
+    "docs/APP_MAP.md",
+    "docs/PROJECT_MAP.md",
+    "docs/DESIGN_SYSTEM.md",
+    "docs/DEVICE_SUPPORT.md",
     "docs/ARCHITECTURE.md",
     "docs/INPUT_PIPELINE.md",
     "docs/SECURITY_MODEL.md",
@@ -43,6 +48,7 @@ REQUIRED_SVGS = (
     "assets/keeltype-architecture.svg",
     "assets/keeltype-input-lifecycle.svg",
     "assets/keeltype-encrypted-sync.svg",
+    "assets/keeltype-onboarding.svg",
 )
 WORKFLOW_DIR = Path(".github/workflows")
 ACTION_REFERENCE = re.compile(r"^[0-9a-fA-F]{40}$")
@@ -97,6 +103,27 @@ def validate_product_contract() -> list[str]:
             "KeelType-specific rules (binding)",
             "No plaintext keystrokes",
             "encryption is not optional",
+            "visual design workbench",
+        ),
+        "docs/GETTING_STARTED.md": (
+            "Enable KeelType",
+            "Select KeelType",
+            "No account",
+        ),
+        "docs/PROJECT_MAP.md": (
+            "Target root",
+            "web/src/design-system/",
+            "Do not add empty folders",
+        ),
+        "docs/DESIGN_SYSTEM.md": (
+            "React + TypeScript",
+            "reduced-motion",
+            "Never request Google Fonts",
+        ),
+        "docs/DEVICE_SUPPORT.md": (
+            "API 26",
+            "API 37",
+            "runtime capability",
         ),
     }
     for relative_path, phrases in checks.items():
