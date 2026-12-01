@@ -43,6 +43,8 @@ Tap typing, composing text, character/word deletion, correction undo, cursor mov
 ## 3. Suggestions and language intelligence
 
 - Ranked candidate suggestions and next-word prediction.
+- Optional inline composition/phrase completion, shown as a distinct preview the user can accept or dismiss; never auto-inserted.
+- Personalised suggestions are limited to explicitly enabled, eligible local signals. Do not inspect or learn from entire conversations.
 - Conservative local autocorrect with one-step undo.
 - Local spell checking, grammar and punctuation assistance.
 - Personal dictionary: add, edit, remove and export eligible words.
@@ -65,7 +67,7 @@ Swipe/glide typing, optional visible trace, gesture sensitivity, word deletion g
 
 - Emoji grid, categories, local search, recents and favourites.
 - Skin-tone, gender and sequence variations where Unicode supports them.
-- Emoji combinations, kaomoji, mathematical and special symbols.
+- Emoji combinations and mashups (an Emoji-Kitchen-style local composition surface), kaomoji, mathematical and special symbols.
 - Sticker packs with preview, install, remove and cache controls.
 - GIF discovery with preview and explicit provider selection.
 - Emoji suggestions from explicit tokens and local language state.
@@ -80,7 +82,7 @@ Clipboard access is user-initiated. Never silently poll/mirror the clipboard, by
 
 ## 7. Voice input
 
-Explicit microphone action, visible active state, start/stop/cancel, on-device speech-to-text, automatic punctuation/language detection where supported, multilingual recognition where the device and locale support it, correction of misheard words, spoken punctuation/basic commands where locally supported, and immediate return to tap typing when recognition ends.
+Explicit microphone action, visible active state, start/stop/cancel, on-device speech-to-text, automatic punctuation/language detection where supported, multilingual recognition where the device and locale support it, correction of misheard words, spoken punctuation/basic commands, and immediate return to tap typing when recognition ends. Optional local speech cleanup can remove filler words and restarts while preserving the intended wording, only after the user previews or accepts the result. Voice-operated writing-tool commands may invoke proofread, rephrase, tone changes, emojify, shorten, elaborate, next/previous suggestion and apply actions when a compatible on-device model supports them.
 
 No background microphone capture, saved audio or silent cloud fallback. Voice is optional and cannot be required for setup or basic typing.
 
@@ -90,7 +92,7 @@ Finger and stylus handwriting modes, stroke preview, local recognition, candidat
 
 ## 9. Translation and writing assistance
 
-Local translate-as-you-type preview, source/target selection, translation alternatives, offline translation packs, proofread, rephrase, neutral/friendly/professional tone alternatives, shorten, elaborate and optional emojify. Each result is previewed; the user explicitly inserts/replaces it and can undo. No plaintext text is sent to a KeelType server. If no compatible local model is installed, show unavailable rather than sending the text remotely.
+Local translate-as-you-type preview, source/target selection, translation alternatives, offline translation packs, proofread for spelling/grammar/punctuation, rephrase, neutral/friendly/professional tone alternatives, shorten, elaborate, suggested completions and optional emojify. Each result is previewed; the user explicitly inserts/replaces it and can undo. No plaintext text is sent to a KeelType server. If no compatible local model is installed, show unavailable rather than sending the text remotely.
 
 ## 10. Inline search and sharing
 
@@ -102,7 +104,7 @@ System/light/dark monochrome themes, accessible high contrast, optional grayscal
 
 ## 12. Accessibility and alternate input
 
-TalkBack labels/announcements, logical focus, Switch Access, external switches, Morse layout, select-to-speak compatibility, large targets, font scaling, high contrast, reduced motion, sound/haptics respecting system settings, RTL and bidirectional text, locale-aware numerals/punctuation/shaping, and touch/stylus/physical-key alternatives. Sign-to-text is a separate advanced mode: explicit camera activation, local model, visible state and immediate stop. It never runs in background.
+TalkBack labels/announcements, logical focus, Switch Access, external switches, Morse layout, select-to-speak compatibility, large targets, font scaling, high contrast, reduced motion, sound/haptics respecting system settings, RTL and bidirectional text, locale-aware numerals/punctuation/shaping, and touch/stylus/physical-key alternatives. Sign-to-text is a separate advanced, locale-specific mode (for example, supported sign-language-to-text recognition): explicit camera activation, on-device model, visible capture state, a clear stop action and no background camera use. It is not a universal sign-language translator and is unavailable when the exact language/model is unsupported.
 
 ## 13. Settings and companion
 

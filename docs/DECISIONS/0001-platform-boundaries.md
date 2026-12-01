@@ -13,7 +13,7 @@ The keyboard is activated inside arbitrary Android applications and must render 
 
 - Implement the keyboard and settings application natively in Kotlin on Android.
 - Use Android InputMethodService and InputConnection for the system input lifecycle.
-- Keep React + TypeScript in a separate companion web application.
+- Keep React + TypeScript in a separate web application with a visual design workbench and an optional companion.
 - Use Kotlin for the optional ciphertext relay service.
 - Keep the relay and companion outside the keyboard's per-key input path.
 - Do not embed React Native or WebView in the Android keyboard.
@@ -26,7 +26,7 @@ The keyboard is activated inside arbitrary Android applications and must render 
 
 ## Consequences
 
-The Android app remains small and platform-native. Some UI and data contracts are duplicated across Kotlin and TypeScript boundaries and must be versioned deliberately. The web companion is not required for local typing.
+The Android app remains small and platform-native. React is a first-class tool for visual design prototypes, component states, motion and responsive previews, but is not shipped in the IME. Shared tokens are data contracts generated into native resources. The companion is not required for local typing.
 
 ## Follow-up
 

@@ -50,7 +50,7 @@ The keyboard is a primary input surface. Accessibility is a core capability and 
 
 ## 6. Voice and handwriting
 
-Voice and handwriting are optional input modes, not requirements for using the keyboard. Voice is user-started, visibly active and cancellable. Handwriting has clear recognition feedback and a way to correct or discard a result. Both retain ordinary tap input as a fallback.
+Voice and handwriting are optional input modes, not requirements for using the keyboard. Voice is user-started, visibly active and cancellable; speech recognition and speech cleanup must run on-device, with no silent cloud fallback. Spoken commands must expose a visible state and a touch alternative. Handwriting has clear recognition feedback and a way to correct or discard a result. Morse input and any sign-to-text mode are capability-gated, explicitly activated and have touch/keyboard alternatives. Camera use for sign-to-text is visible and stops immediately when the user exits. None of these modes replaces ordinary tap input.
 
 ## 7. Companion accessibility
 

@@ -28,7 +28,10 @@ These official product guides were checked on 2026-12-01 to construct the featur
 - [Theme, sound and vibration](https://support.google.com/gboard/answer/6102154) — themes, key sounds, vibration and emoji sizing.
 - [Inline search and sharing](https://support.google.com/gboard/answer/9058099) — explicit keyboard search and insertion of a result.
 - [Translate while typing](https://support.google.com/gboard/answer/7421372) — source/target language selection and preview before insertion.
-- [Advanced voice typing](https://support.google.com/gboard/answer/11197787) — punctuation, language detection and correction workflows on supported devices.
+- [Advanced voice typing](https://support.google.com/gboard/answer/11197787) — punctuation, language detection, voice commands and correction workflows on supported devices.
+- [Expanded voice dictation](https://support.google.com/gboard) — current Rambler voice-input topic; natural speech cleanup and device-specific availability.
+- [Device-specific expanded writing tools](https://support.google.com/gboard/answer/17470061) — additional suggested-writing styles on supported hardware.
+- [Sign-to-text](https://support.google.com/gboard) — current sign-language-to-text help topic and its language/device limitations.
 - [Proofreading](https://support.google.com/gboard/answer/14164531) — proofreading and explicit correction/undo.
 - [Writing tools](https://support.google.com/gboard/answer/16515540) — proofread, rephrase, tone, shorten, elaborate and emoji suggestions.
 - [Morse input](https://support.google.com/gboard/answer/9011881) — alternate two-key input and Switch Access.
