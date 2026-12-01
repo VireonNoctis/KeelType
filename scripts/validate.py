@@ -48,12 +48,25 @@ REQUIRED_FILES = (
     "docs/DECISIONS/0002-mandatory-encryption.md",
     "docs/DECISIONS/0003-free-product.md",
     "docs/DECISIONS/0004-small-footprint.md",
-    "docs/DECISIONS/0005-local-first-language-engine.md",\n    "docs/DECISIONS/0007-toolchain.md",
-    "design/tokens/tokens.json",\n    "design/tokens/tokens.schema.json",\n    "design/motion/motion.json",
+    "docs/DECISIONS/0005-local-first-language-engine.md",
+    "docs/DECISIONS/0007-toolchain.md",
+    "design/tokens/tokens.json",
+    "design/tokens/tokens.schema.json",
+    "design/motion/motion.json",
     "web/tsconfig.app.json",
     "android/app/src/main/kotlin/dev/keeltype/app/MainActivity.kt",
     "android/app/src/main/res/values/styles.xml",
-    "android/app/src/main/res/drawable/kt_settings_card.xml",\n    "scripts/generate_design.py",\n    "web/package.json",\n    "web/src/main.tsx",\n    "web/src/studio/App.tsx",\n    "web/src/generated/tokens.css",\n    "android/settings.gradle.kts",\n    "android/app/build.gradle.kts",\n    "android/app/src/main/AndroidManifest.xml",\n    "android/app/src/main/res/values/keeltype_colors.xml",\n    "android/app/src/main/res/values/keeltype_dimensions.xml",
+    "android/app/src/main/res/drawable/kt_settings_card.xml",
+    "scripts/generate_design.py",
+    "web/package.json",
+    "web/src/main.tsx",
+    "web/src/studio/App.tsx",
+    "web/src/generated/tokens.css",
+    "android/settings.gradle.kts",
+    "android/app/build.gradle.kts",
+    "android/app/src/main/AndroidManifest.xml",
+    "android/app/src/main/res/values/keeltype_colors.xml",
+    "android/app/src/main/res/values/keeltype_dimensions.xml",
 )
 REQUIRED_SVGS = (
     "assets/keeltype-architecture.svg",
@@ -152,7 +165,18 @@ def validate_product_contract() -> list[str]:
     return errors
 
 
-def validate_design_generation() -> list[str]:\n    result = subprocess.run(\n        [sys.executable, str(ROOT / "scripts/generate_design.py"), "--check"],\n        cwd=ROOT, capture_output=True, text=True, check=False,\n    )\n    if result.returncode == 0:\n        return []\n    detail = result.stderr.strip() or result.stdout.strip() or "unknown generator error"\n    return [f"design token generation check failed: {detail}"]\n\n\ndef validate_android_resources() -> list[str]:
+def validate_design_generation() -> list[str]:
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/generate_design.py"), "--check"],
+        cwd=ROOT, capture_output=True, text=True, check=False,
+    )
+    if result.returncode == 0:
+        return []
+    detail = result.stderr.strip() or result.stdout.strip() or "unknown generator error"
+    return [f"design token generation check failed: {detail}"]
+
+
+def validate_android_resources() -> list[str]:
     errors: list[str] = []
     paths = (
         "android/app/src/main/res/values/keeltype_colors.xml",
