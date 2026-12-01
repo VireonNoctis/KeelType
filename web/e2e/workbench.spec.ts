@@ -8,7 +8,7 @@ test.describe("Keyboard workbench", () => {
     await expect(page).toHaveTitle(/KeelType/);
     await expect(page.getByRole("heading", { name: /Workbench/ })).toBeVisible();
     await expect(page.getByRole("region", { name: "Phone keyboard preview" })).toBeVisible();
-    await expect(page.getByText("Your words, in your own rhythm.")).toBeVisible();
+    await expect(page.locator('p[aria-live="polite"]')).toContainText("Your words, in your own rhythm.");
   });
 
   test("accepts synthetic key input and correction", async ({ page }) => {
@@ -16,10 +16,10 @@ test.describe("Keyboard workbench", () => {
 
     await page.getByRole("button", { name: "q", exact: true }).click();
     await page.getByRole("button", { name: "w", exact: true }).click();
-    await expect(page.getByText("qw", { exact: true })).toBeVisible();
+    await expect(page.locator('p[aria-live="polite"]')).toHaveText("qw");
 
     await page.getByRole("button", { name: "Backspace" }).click();
-    await expect(page.getByText("q", { exact: true })).toBeVisible();
+    await expect(page.locator('p[aria-live="polite"]')).toHaveText("q");
   });
 
   test("switches layout, form factor and writing direction", async ({ page }) => {
