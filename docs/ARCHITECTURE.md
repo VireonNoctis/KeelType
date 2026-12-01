@@ -1,6 +1,6 @@
 # Architecture
 
-- Status: Phase 1 foundations implemented; IME and sync implementation pending
+- Status: Phase 1 design/workbench and Android shell implemented; IME and sync implementation pending
 - Last reviewed: 2026-12-01
 
 ## System overview
@@ -44,9 +44,9 @@ Feature-specific files stay near their owner. The editor adapter does not know h
 
 ## Web design workbench and companion
 
-The separate React + TypeScript application currently contains a token-driven workbench, interactive keyboard prototypes, responsive phone/tablet/foldable previews, motion/reduced-motion controls, component states and token inspection. Authenticated device-management routes remain future work.
+The separate React + TypeScript application currently contains a token-driven workbench, interactive keyboard prototypes, responsive phone/tablet/foldable previews, motion/reduced-motion controls, component states and token inspection. Tailwind CSS v4 is its only styling system; the single generated theme stylesheet is compiled from the canonical tokens. Three.js is lazy-loaded only for the keycap geometry study. Authenticated device-management routes remain future work.
 
-The workbench uses synthetic preview text only. It cannot attach to Android InputConnection, read the device clipboard, receive messages or decrypt personal records. Shared token data is consumed by React and transformed to native Android resources by `scripts/generate_design.py`; CI checks generated output for drift.
+The workbench uses synthetic preview text only. It cannot attach to Android InputConnection, read the device clipboard, receive messages or decrypt personal records. Shared token data is consumed by Tailwind and transformed to native Android resources by `scripts/generate_design.py`; CI checks generated output for drift. Three.js is not included in Android dependencies and cannot participate in any IME or key event.
 
 The production Android keyboard, onboarding and settings remain native Kotlin. No React Native, WebView, browser engine or remote page is part of the IME process.
 
