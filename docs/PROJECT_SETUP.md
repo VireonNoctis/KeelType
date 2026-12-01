@@ -17,9 +17,9 @@ The repository now contains the Phase 1 design source, React workbench and nativ
 ## Android foundation
 
 - [x] Select Android Gradle Plugin 9.5.0, Gradle 9.9.1, built-in Kotlin and JDK 17; API 37 remains the app default and API 36 is the verified CI build baseline.
-- [x] Create one application module and application ID/namespace (`dev.keeltype.app`).
-- [ ] Register InputMethodService and native settings/onboarding activity.
+- [x] Create one application module and application ID/namespace (dev.keeltype.app).
 - [x] Configure minSdk 26 and targetSdk 37 (API 36 is the current verified CI compile baseline).
+- [ ] Register InputMethodService and native settings/onboarding activity.
 - [ ] Implement system settings handoff for enabling the IME.
 - [ ] Implement system input-method picker and verify active method on return.
 - [ ] Implement editor/InputConnection adapter, field policy and lifecycle handling.
@@ -35,7 +35,6 @@ The repository now contains the Phase 1 design source, React workbench and nativ
 - [x] Add keyboard and component-state gallery.
 - [x] Add interactive layout prototypes and phone/tablet/foldable previews.
 - [x] Add motion, RTL and reduced-motion previews, including OS reduced-motion support for Three.js.
-- [ ] Add contrast, focus, target-size and screen-reader review.
 - [x] Generate Android resources and the Tailwind theme from the same source.
 - [x] Keep all preview input synthetic and isolated.
 - [x] Commit npm lockfile and Gradle wrapper; run typecheck, token tests, React production build and Android debug assembly in CI.
@@ -105,6 +104,6 @@ The repository now contains the Phase 1 design source, React workbench and nativ
 - [ ] Test RTL, TalkBack, Switch Access, font scaling and reduced motion.
 - [ ] Report actual APK/AAB, pack size, latency, memory and battery.
 
-## Before the first implementation commit
+## Before Phase 2
 
-Phase 1 foundations are committed. Before Phase 2, re-read AGENTS.md and product/security contracts; verify current Android input-method documentation; then implement one runnable native input-method slice with tests and update architecture/setup/roadmap to match actual code.
+Phase 1 foundations are committed. Re-read AGENTS.md and product/security contracts; verify current Android input-method documentation; then implement one runnable native input-method slice with tests and update architecture/setup/roadmap to match actual code.
