@@ -63,6 +63,8 @@ REQUIRED_FILES = (
     "web/package.json",
     "web/src/main.tsx",
     "web/vite.config.ts",
+    "web/playwright.config.ts",
+    "web/e2e/workbench.spec.ts",
     "web/src/studio/App.tsx",
     "web/src/generated/theme.css",
     "web/src/studio/ThreeKeyScene.tsx",

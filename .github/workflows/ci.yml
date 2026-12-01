@@ -42,6 +42,14 @@ jobs:
         working-directory: web
         run: npm ci --ignore-scripts --no-audit --no-fund
 
+      - name: Install Chromium and Linux browser dependencies
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+
+      - name: Run workbench browser and accessibility tests
+        working-directory: web
+        run: npm run test:e2e
+
       - name: Typecheck and build React workbench
         working-directory: web
         run: |
