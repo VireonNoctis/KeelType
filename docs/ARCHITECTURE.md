@@ -17,7 +17,8 @@ The Android app owns everything that must happen while typing. React + TypeScrip
 | --- | --- | --- | --- |
 | Android app | Kotlin + Android SDK | IME lifecycle, native keyboard UI, editor adapter, local language engine, encrypted store, onboarding/settings | Web runtime, server inference or typing analytics |
 | Shared design source | Versioned token/motion data | Typography, colour roles, spacing, key geometry, motion and focus | Runtime UI or user content |
-| Web application | React + TypeScript | Visual workbench, keyboard prototypes, responsive previews, public docs, pairing and device-management UI | Live keyboard rendering, editor access, typed content or decrypted data |
+| Web application | React + TypeScript + Tailwind CSS | Visual workbench, keyboard prototypes, responsive previews, public docs, future pairing/device-management UI | Live keyboard rendering, editor access, typed content or decrypted data |
+| 3D workbench preview | Three.js | Isolated keycap geometry study | Android dependency, IME runtime or per-key path |
 | Language assets | Versioned data packs | Dictionaries, locale metadata and optional local model data | User text or runtime network requests |
 | Relay | Kotlin server | Pairing coordination, ciphertext envelopes, bounded delivery metadata and abuse controls | Decryption keys, plaintext dictionaries, typed content or suggestions |
 | Build tooling | Gradle, Node package tools and CI | Reproducible builds, token generation, pack validation and tests | Production secrets or user content |
@@ -44,9 +45,11 @@ Feature-specific files stay near their owner. The editor adapter does not know h
 
 ## Web design workbench and companion
 
-The separate React + TypeScript application currently contains a token-driven workbench, interactive keyboard prototypes, responsive phone/tablet/foldable previews, motion/reduced-motion controls, component states and token inspection. Tailwind CSS v4 is its only styling system; the single generated theme stylesheet is compiled from the canonical tokens. Three.js is lazy-loaded only for the keycap geometry study. Authenticated device-management routes remain future work.
+The separate React + TypeScript application uses Tailwind CSS v4 as its only styling system. Its generated theme is compiled from shared token and motion inputs. The current workbench includes interactive keyboard prototypes, responsive phone/tablet/foldable previews, motion and reduced-motion controls, component states and token inspection. The optional authenticated companion remains future work.
 
-The workbench uses synthetic preview text only. It cannot attach to Android InputConnection, read the device clipboard, receive messages or decrypt personal records. Shared token data is consumed by Tailwind and transformed to native Android resources by `scripts/generate_design.py`; CI checks generated output for drift. Three.js is not included in Android dependencies and cannot participate in any IME or key event.
+Three.js is lazy-loaded only for the isolated keycap study. Its render loop pauses offscreen, when the page is hidden and when either the workbench or operating system requests reduced motion. GPU resources are disposed, and a static Tailwind fallback is rendered if WebGL is unavailable. Three.js is not part of Android dependencies.
+
+The workbench uses synthetic preview text only. It cannot attach to Android InputConnection, read the device clipboard, receive messages or decrypt personal records. Shared token data is consumed by Tailwind and transformed to native Android resources at build time through scripts/generate_design.py; CI checks generated output for drift.
 
 The production Android keyboard, onboarding and settings remain native Kotlin. No React Native, WebView, browser engine or remote page is part of the IME process.
 
@@ -70,14 +73,14 @@ See [Project map](PROJECT_MAP.md) for the full file-level structure. The runtime
 
 ```text
 android/          Native keyboard, IME, setup and settings
-web/              React design workbench and companion
+web/              Tailwind React design workbench and future companion
 server/           Kotlin ciphertext-only relay
 design/           Shared visual tokens and motion specifications
 language-packs/   Versioned dictionaries and local models
 assets/           Brand assets and accessible diagrams
-docs/              Product, architecture, security and operations
-scripts/           Validation, pack and release tooling
-tests/             Cross-runtime and device acceptance tests
+docs/             Product, architecture, security and operations
+scripts/          Validation, token generation, pack and release tooling
+tests/            Cross-runtime and device acceptance tests
 ```
 
 This is a destination map, not an instruction to create empty folders.
