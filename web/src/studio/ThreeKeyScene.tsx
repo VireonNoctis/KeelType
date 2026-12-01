@@ -6,6 +6,31 @@ type Props = {
   reducedMotion: boolean;
 };
 
+const fallbackRows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
+
+function StaticKeycapFallback() {
+  return (
+    <div
+      aria-label="Static monochrome keyboard keycap preview"
+      className="flex h-full flex-col justify-center gap-2 bg-[#e6e8e4] px-5 py-4"
+      role="img"
+    >
+      {fallbackRows.map((row) => (
+        <div className="flex justify-center gap-2" key={row}>
+          {row.split("").map((key) => (
+            <span
+              className="grid h-7 min-w-0 flex-1 max-w-12 place-items-center rounded-md border border-line bg-key text-[9px] text-ink shadow-[0_2px_0_#c5cac4]"
+              key={key}
+            >
+              {key}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function ThreeKeyScene({ reducedMotion }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [unavailable, setUnavailable] = useState(false);
@@ -71,6 +96,9 @@ export default function ThreeKeyScene({ reducedMotion }: Props) {
     });
 
     let isVisible = true;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let prefersReducedMotion = motionPreference.matches;
+
     const resize = () => {
       const { width, height } = container.getBoundingClientRect();
       if (width <= 0 || height <= 0) return;
@@ -81,7 +109,7 @@ export default function ThreeKeyScene({ reducedMotion }: Props) {
     };
 
     const draw = () => {
-      if (!reducedMotion) {
+      if (!reducedMotion && !prefersReducedMotion) {
         keyboard.rotation.y += 0.0009;
         keyboard.rotation.x = -0.34 + Math.sin(performance.now() * 0.00025) * 0.012;
       }
@@ -89,12 +117,23 @@ export default function ThreeKeyScene({ reducedMotion }: Props) {
     };
 
     const syncAnimation = () => {
-      if (reducedMotion || document.hidden || !isVisible) {
+      if (reducedMotion || prefersReducedMotion || document.hidden || !isVisible) {
         renderer.setAnimationLoop(null);
         renderer.render(scene, camera);
       } else {
         renderer.setAnimationLoop(draw);
       }
+    };
+
+    const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      prefersReducedMotion = event.matches;
+      syncAnimation();
+    };
+
+    const onContextLost = (event: Event) => {
+      event.preventDefault();
+      renderer.setAnimationLoop(null);
+      setUnavailable(true);
     };
 
     const resizeObserver = new ResizeObserver(resize);
@@ -108,7 +147,9 @@ export default function ThreeKeyScene({ reducedMotion }: Props) {
         }, { threshold: 0.05 });
 
     intersectionObserver?.observe(container);
+    motionPreference.addEventListener("change", onMotionPreferenceChange);
     document.addEventListener("visibilitychange", syncAnimation);
+    canvas.addEventListener("webglcontextlost", onContextLost, false);
     resize();
     syncAnimation();
 
@@ -116,7 +157,9 @@ export default function ThreeKeyScene({ reducedMotion }: Props) {
       renderer.setAnimationLoop(null);
       resizeObserver.disconnect();
       intersectionObserver?.disconnect();
+      motionPreference.removeEventListener("change", onMotionPreferenceChange);
       document.removeEventListener("visibilitychange", syncAnimation);
+      canvas.removeEventListener("webglcontextlost", onContextLost);
       geometry.dispose();
       keyMaterials.forEach((material) => material.dispose());
       renderer.dispose();
@@ -124,17 +167,7 @@ export default function ThreeKeyScene({ reducedMotion }: Props) {
   }, [reducedMotion]);
 
   if (unavailable) {
-    return (
-      <div
-        aria-label="Three-dimensional keyboard preview is unavailable in this browser"
-        className="grid h-full w-full place-items-center bg-surface-raised"
-        role="img"
-      >
-        <span className="rounded-medium border border-line bg-surface px-4 py-2 font-mono text-[9px] tracking-[0.12em] text-ink-muted">
-          3D PREVIEW UNAVAILABLE
-        </span>
-      </div>
-    );
+    return <StaticKeycapFallback />;
   }
 
   return (
