@@ -171,7 +171,7 @@ function KeyboardPreview({ layout, device, rtl, showFocus }: { layout: Layout; d
           </div>
         ))}
         <div className="my-1.5 flex justify-center gap-key-gap">
-          <KeyButton label={symbols ? "Switch to letters" : "Symbols"} muted onPress={() => setSymbols((value) => !value)}>
+          <KeyButton label={symbols ? "ABC" : "?123"} muted onPress={() => setSymbols((value) => !value)}>
             {symbols ? "ABC" : "?123"}
           </KeyButton>
           <KeyButton label="Comma" muted onPress={() => type(",")}>,</KeyButton>
