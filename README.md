@@ -7,11 +7,11 @@ KeelType is a lightweight, privacy-first Android keyboard built around fast nati
 KeelType is **free for everyone**. There are no subscriptions, paid tiers, premium features, advertisements or in-app purchases.
 
 <figure>
-  <img src="assets/keeltype-architecture.svg" alt="KeelType architecture showing the native Android keyboard, encrypted local data, React companion and ciphertext-only relay." />
+  <img src="assets/keeltype-architecture.svg" alt="KeelType architecture showing the native Android keyboard, encrypted local data, React workbench and ciphertext-only relay." />
   <figcaption>Separate runtimes. One local-first product. The relay never receives plaintext typing data.</figcaption>
 </figure>
 
- > **Project status:** Phase 0 documentation is complete. Phase 1 foundations now include a React visual workbench and native Android settings shell; the keyboard IME, language engine, companion account features and relay are not implemented yet.
+> **Project status:** Phase 0 documentation is complete. Phase 1 includes the Tailwind-only React workbench, lazy Three.js keycap preview, shared design-token generator, buildable Android app shell and CI build gates. The keyboard IME, language engine, authenticated companion and relay remain future phases.
 
 ## Product commitments
 
@@ -23,7 +23,7 @@ KeelType is **free for everyone**. There are no subscriptions, paid tiers, premi
 - Sensitive fields disable learning and history.
 - No advertising, tracking, paid features, subscriptions or data monetisation.
 - Small base installation; dictionaries and advanced models are modular downloads.
-- A separate React + TypeScript web application contains the visual design workbench and optional companion. The workbench prototypes components, motion and device layouts; the companion handles documentation and device/synchronisation management. Neither is in the keyboard input path.
+- The separate React + TypeScript web application uses Tailwind CSS v4 exclusively. Three.js is isolated to a lazy, reduced-motion-aware keycap preview. Neither web technology is in the keyboard input path.
 
 ## Planned capabilities
 
@@ -33,8 +33,10 @@ A full keyboard experience is in scope: multilingual layouts, suggestions, autoc
 
 | Runtime | Technology | Responsibility |
 | --- | --- | --- |
-| Android application | Kotlin, Android SDK | Keyboard service, settings, local language engine, encrypted local data |
-| Web application | React, TypeScript | Visual design workbench, component prototypes, responsive previews, documentation, device pairing and management |
+| Android application | Kotlin, Android SDK | Native keyboard, settings, local language engine and encrypted local data |
+| Web workbench | React, TypeScript, Tailwind CSS | Visual system, component prototypes, responsive previews and motion studies |
+| 3D preview | Three.js | Isolated workbench keycap geometry study; never in Android runtime |
+| Future companion | React, TypeScript, Tailwind CSS | Documentation, device pairing and management |
 | Sync relay | Kotlin server | Stores and delivers opaque encrypted envelopes; never decrypts them |
 | Language assets | Versioned data packs | Dictionaries, language metadata and optional on-device models |
 
@@ -45,7 +47,7 @@ The keyboard must remain useful when the companion, relay or network is unavaila
 - [Getting started](docs/GETTING_STARTED.md) — first launch, enabling KeelType and selecting it as the active keyboard.
 - [App map](docs/APP_MAP.md) — settings, keyboard toolbar and web surfaces.
 - [Project map](docs/PROJECT_MAP.md) — target folders, file ownership and dependency boundaries.
-- [Design system](docs/DESIGN_SYSTEM.md) — monochrome visual language, React workbench and animation rules.
+- [Design system](docs/DESIGN_SYSTEM.md) — monochrome visual language, Tailwind workbench and animation rules.
 - [Device support](docs/DEVICE_SUPPORT.md) — Android versions, form factors and capability fallbacks.
 - [Product specification](docs/PRODUCT_SPEC.md) — goals, constraints and acceptance criteria.
 - [Feature catalogue](docs/FEATURE_CATALOG.md) — complete planned keyboard capabilities.
@@ -62,7 +64,7 @@ The keyboard must remain useful when the companion, relay or network is unavaila
 
 ## Repository setup
 
-See [Android setup](android/README.md), [web workbench](web/README.md) and [the implementation checklist](docs/PROJECT_SETUP.md). Generate shared design outputs with `python3 scripts/generate_design.py`; verify them with `python3 scripts/generate_design.py --check`.
+See [Android setup](android/README.md), [web workbench](web/README.md) and [the implementation checklist](docs/PROJECT_SETUP.md). Generate shared design outputs with python3 scripts/generate_design.py; verify them with python3 scripts/generate_design.py --check.
 
 The current repository contract check is:
 
