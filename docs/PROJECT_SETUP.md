@@ -1,46 +1,93 @@
-# Project Setup Checklist
 
-Use this checklist when creating a project from the template. Delete or adapt sections that do not apply.
+# Project setup and implementation checklist
 
-## Identity and ownership
+The repository currently contains the product specification and project tooling only. No Android, React or Kotlin server application has been created yet. Do not copy generic build commands into the documentation until the actual modules exist.
 
-- [ ] Set the repository and application name.
-- [ ] Replace the template README with the product's purpose, features, screenshots or examples, and actual usage instructions.
-- [ ] Add the maintainer or organization details.
-- [ ] Choose a license deliberately and add the complete license text. This template does not choose one for you.
-- [ ] Decide whether the project is public, private, or internal.
+## Product and repository
 
-## Technology
+- [x] Repository named KeelType.
+- [x] Public description updated.
+- [x] Free/no-ads/no-premium policy documented.
+- [x] Product scope, privacy boundaries and feature catalogue established.
+- [x] Android, companion and relay responsibilities separated.
+- [ ] Choose and add a software licence.
+- [ ] Publish supported Android versions and device matrix.
+- [ ] Publish the project contact and private security reporting route.
 
-- [ ] Choose supported language and runtime versions.
-- [ ] Choose one package manager and commit its lockfile.
-- [ ] Add the actual project structure and entry points.
-- [ ] Document reproducible installation, development, build, and test commands.
-- [ ] Add formatting, linting, type checking, and tests for the selected stack.
-- [ ] Update `.devcontainer/devcontainer.json` with project-specific tools, services, ports, and extensions.
-- [ ] Add any required environment variable names to `.env.example`, using safe sample values only.
+## Android foundation
 
-## Continuous integration
+- [ ] Choose supported Android Gradle Plugin, Gradle wrapper, Kotlin and JDK versions using official compatibility matrices.
+- [ ] Create a single Android app module initially.
+- [ ] Register InputMethodService and settings activity.
+- [ ] Define minimum and target Android SDK based on feature support and distribution requirements.
+- [ ] Add native keyboard rendering, editor adapter and field policy.
+- [ ] Add unit and instrumented test setup.
+- [ ] Add a release size-reporting task.
+- [ ] Document debug, release, install and device-test commands from the real Gradle tasks.
 
-- [ ] Extend `.github/workflows/ci.yml` with the real build and test commands.
-- [ ] Test the workflow on a pull request before making it a required check.
-- [ ] Keep third-party Actions pinned to full commit SHAs and let Dependabot propose updates.
-- [ ] Add release, deployment, and artifact workflows only when the project needs them.
+## Language assets
 
-## Repository security and maintenance
+- [ ] Define versioned language-pack manifest and validation.
+- [ ] Choose pack source and review language-data licences.
+- [ ] Establish compressed and installed size budgets.
+- [ ] Build first offline dictionary without a remote inference path.
+- [ ] Add pack signature/hash verification and atomic install.
+- [ ] Add Unicode, RTL and code-switching test data.
 
-- [ ] Enable Dependabot alerts and dependency updates.
-- [ ] Enable secret scanning and push protection when available for the repository.
+## Local security
+
+- [ ] Choose encrypted local storage after reviewing schema and migration requirements.
+- [ ] Design Keystore-backed key lifecycle.
+- [ ] Implement authenticated encryption with unique nonces and schema binding.
+- [ ] Test corruption, backup, restore, key invalidation and app-data deletion.
+- [ ] Test that sensitive fields never contribute data.
+- [ ] Verify logs, crash reports and diagnostics contain no typed content.
+- [ ] Independently review security-sensitive implementation.
+
+## Kotlin relay and synchronisation
+
+- [ ] Choose a maintained, reviewed cryptographic protocol and implementation.
+- [ ] Specify pairing, identity verification and device revocation.
+- [ ] Implement ciphertext-only payload storage.
+- [ ] Specify bounded metadata and retention.
+- [ ] Implement replay protection, key epochs and conflict behaviour.
+- [ ] Add recovery and lost-device tests.
+- [ ] Obtain independent cryptographic review before public E2EE claims.
+
+## React companion
+
+- [ ] Create a separate React + TypeScript application only when pairing/device-management work begins.
+- [ ] Select a package manager and commit the lockfile.
+- [ ] Build responsive accessible documentation and device-management views.
+- [ ] Ensure no typed content or decrypted local data is exposed to the web application.
+- [ ] Add production build, browser tests, 404, metadata and accessibility checks.
+
+## CI and release
+
+- [x] Repository baseline configuration validator exists.
+- [x] GitHub Actions checks action pinning and repository JSON.
+- [ ] Add Gradle wrapper validation and Android build/test jobs after android/ exists.
+- [ ] Add companion lint, typecheck, tests and build after web/ exists.
+- [ ] Add relay tests and image/build checks after server/ exists.
+- [ ] Pin every GitHub Action to a full commit SHA.
+- [ ] Configure dependency review, secret scanning and push protection.
+- [ ] Establish signed reproducible release artifacts.
+- [ ] Add actual measured APK/AAB, language pack, latency, memory and battery reports.
+
+## Repository security
+
 - [ ] Enable private vulnerability reporting.
-- [ ] Review the OpenSSF Scorecard report and address relevant findings.
-- [ ] Protect the default branch with a ruleset or branch protection policy.
-- [ ] Require review and passing checks appropriate to the project's risk.
-- [ ] Store deployment credentials in GitHub Actions or the target platform's secret manager.
-- [ ] Review the permissions granted to every workflow and third-party Action.
+- [ ] Protect main and require relevant checks once they exist.
+- [ ] Keep deployment credentials in a platform secret manager.
+- [ ] Audit every permission and external dependency.
+- [ ] Review language pack source, licence, provenance and integrity.
+- [ ] Never commit local user data, real recovery keys or production secrets.
 
-## Remove template-only material
+## Before the first implementation commit
 
-- [ ] Replace this checklist with project-specific onboarding instructions.
-- [ ] Update `AGENTS.md` with real commands, architecture boundaries, and repository-specific constraints.
-- [ ] Remove tools or community files that do not fit the project.
-- [ ] Check links, examples, and badges after renaming the repository.
+- [ ] Re-read AGENTS.md, product specification and relevant ADRs.
+- [ ] Choose toolchain versions and verify compatibility.
+- [ ] Create only directories that immediately contain real project files.
+- [ ] Add one runnable native input-method slice before broader features.
+- [ ] Add tests before marking any feature implemented.
+- [ ] Update architecture, setup and roadmap from the code that actually exists.

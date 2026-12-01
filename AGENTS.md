@@ -823,3 +823,61 @@ After moving files:
 - Report the exact moves, the structural reason, checks run, and checks not run.
 
 Do not perform broad folder moves as incidental cleanup during an unrelated task. When a folder refactor is explicitly requested, complete the structural work coherently rather than stopping after creating the target folders.
+
+
+---
+
+## KeelType-specific rules (binding)
+
+These rules are additional to the engineering, security, accessibility, architecture and verification standards above.
+
+### Product invariants
+
+- KeelType is a complete, always-free keyboard. Do not add premium tiers, paid features, subscriptions, in-app purchases, advertisements, sponsored suggestions, ad identifiers, behavioural profiling or sale of user data.
+- The Android keyboard is native Kotlin and uses Android's input-method APIs. Do not place React, React Native or WebView in the keyboard runtime or per-key path.
+- React + TypeScript is a separate companion for public documentation and device management. It does not receive raw typed content or plaintext keys.
+- The Kotlin relay transports opaque end-to-end encrypted envelopes. It does not decrypt or process editor text.
+- The keyboard works offline and without an account. Synchronisation is user-controlled, but encryption is not optional.
+- Personal data persisted by KeelType is encrypted at rest. Every personal-data sync payload is encrypted on the sending device and decrypted only on an authorised receiving device.
+- No plaintext keystrokes, composing text, messages, passwords, clipboard values, voice recordings or transcripts may enter logs, analytics, crash reports, diagnostics or network requests.
+- Sensitive or unknown editor fields fail closed for personalisation and context use. Respect Android editor privacy flags.
+- No network call, disk scan or large model initialisation belongs in the per-key event path.
+
+### Runtime and data boundaries
+
+- Android owns the IME service, keyboard presentation, editor adapter, field policy, local language engine, encrypted user store and settings.
+- Language intelligence is local. The language engine has no network client and receives only bounded context after field-policy approval.
+- The relay stores ciphertext and strictly necessary bounded metadata only. Document residual metadata exposure and retention.
+- The companion manages device pairing and sync state only; it is not the keyboard control plane.
+- Optional dictionaries, media and models are versioned, licence-reviewed, downloadable packs. Never bundle a large model into the base keyboard.
+- Keep the initial Android app in one Gradle module. Add modules only when verified build, ownership or dependency boundaries justify them.
+- Create no empty folders, placeholder source files, speculative backend endpoints or fake feature implementations.
+
+### Security and privacy review
+
+- Do not design cryptographic primitives or invent a sync protocol. Use a maintained, independently reviewed implementation and document the exact choice before implementation.
+- Keystore-backed key material must remain non-exportable where the platform supports it. Do not claim hardware backing on devices where it has not been verified.
+- A storage failure must never fall back to plaintext. Fail closed for protected data and preserve ordinary typing when safe.
+- Pairing, recovery, revocation, key rotation, replay handling, backup/restore and key invalidation need explicit tests.
+- Clipboard access is user-initiated. Do not silently poll the clipboard or retain sensitive clipboard content.
+- Voice input is explicitly user-started and must use on-device recognition only. Never silently downgrade to a cloud recogniser.
+- External sticker/GIF search sends only an explicit search query, never text around the cursor or inferred conversation context.
+- Keep permissions minimal; basic typing does not need contacts, location, camera or microphone access.
+- Before a public end-to-end-encryption claim, obtain an independent review of the chosen protocol and implementation.
+
+### Performance and accessibility
+
+- Initial storage targets are aspirational until measured: base download ≤ 8 MiB, installed base ≤ 15 MiB and individual language packs ideally ≤ 3 MiB.
+- Report actual APK/AAB download and installed size separately. Measure memory, input latency, startup, battery and per-feature storage on physical devices.
+- Direct text entry must never wait for suggestions, swipe recognition, remote requests or optional model availability.
+- Preserve grapheme clusters, Unicode composition, right-to-left scripts, TalkBack semantics, Switch Access, display scaling and reduced-motion behaviour.
+- Every essential gesture has a non-gesture alternative. Candidate updates must not steal focus or interrupt typing.
+
+### Repository and documentation
+
+- Treat docs/PRODUCT_SPEC.md, docs/FEATURE_CATALOG.md, docs/SECURITY_MODEL.md, docs/PRIVACY.md, docs/INPUT_PIPELINE.md and accepted ADRs as the product contract.
+- Update the feature catalogue and roadmap when implementation status changes. Documentation must distinguish planned, implemented, tested and released behaviour.
+- Use the custom monochrome diagram standards in docs/DIAGRAMS.md and the referenced Diagram Design patterns. All diagrams are original, accessible, self-contained SVGs without remote assets, shadows or Google Fonts.
+- Re-verify Android APIs, SDK versions, language-pack licences and cryptographic libraries against primary sources at implementation time.
+- Do not add build commands or mark CI checks as passing until the relevant Android, React or server project exists and those commands have run.
+- Keep the one-commit documentation baseline separate from later implementation commits. No pull request is created unless explicitly requested.

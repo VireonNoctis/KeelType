@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1160 440" role="img" aria-labelledby="sync-title sync-desc">
+  <title id="sync-title">KeelType end-to-end encrypted device synchronisation</title>
+  <desc id="sync-desc">An existing device and a new device verify a short-lived pairing request and establish keys directly. The existing device encrypts selected supported records before upload. A Kotlin relay stores and forwards opaque ciphertext only. The new device authenticates and decrypts locally. Revocation rotates the key epoch for future envelopes.</desc>
+  <defs>
+    <marker id="sync-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#67746b" stroke-width="1.2"/></marker>
+    <marker id="sync-arrow-dashed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#8b9290" stroke-width="1.2"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1158" height="438" rx="8" fill="#fbfbfa" stroke="#d9ddda"/>
+  <text x="32" y="38" fill="#222927" font-size="12" font-family="system-ui, sans-serif" font-weight="650" letter-spacing="1.1">END-TO-END SYNC</text>
+  <text x="1128" y="38" text-anchor="end" fill="#707975" font-size="10" font-family="ui-monospace, monospace">KEYS STAY ON DEVICES</text>
+
+  <g fill="none" stroke="#67746b" stroke-width="1.6" marker-end="url(#sync-arrow)">
+    <path d="M220 174 H286"/>
+    <path d="M478 174 H544"/>
+    <path d="M736 174 H802"/>
+  </g>
+  <path d="M220 260 H286" fill="none" stroke="#8b9290" stroke-width="1.3" stroke-dasharray="5 5" marker-end="url(#sync-arrow-dashed)"/>
+  <text x="253" y="247" text-anchor="middle" fill="#707975" font-size="9" font-family="system-ui, sans-serif">verified pairing</text>
+  <text x="253" y="158" text-anchor="middle" fill="#52645a" font-size="9" font-family="system-ui, sans-serif">selected data</text>
+  <text x="511" y="158" text-anchor="middle" fill="#52645a" font-size="9" font-family="system-ui, sans-serif">ciphertext</text>
+  <text x="769" y="158" text-anchor="middle" fill="#52645a" font-size="9" font-family="system-ui, sans-serif">ciphertext</text>
+
+  <rect x="32" y="106" width="188" height="202" rx="6" fill="#f3f5f3" stroke="#bdc5c0"/>
+  <rect x="48" y="122" width="54" height="18" rx="2" fill="#e1e9e3"/>
+  <text x="75" y="135" text-anchor="middle" fill="#43594c" font-size="9" font-family="ui-monospace, monospace">DEVICE A</text>
+  <text x="48" y="172" fill="#252c28" font-size="14" font-weight="650" font-family="system-ui, sans-serif">Existing device</text>
+  <text x="48" y="197" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Select eligible records</text>
+  <text x="48" y="215" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Encrypt locally</text>
+  <rect x="48" y="238" width="156" height="48" rx="4" fill="#edf3ee" stroke="#9eafa3"/>
+  <text x="126" y="258" text-anchor="middle" fill="#33473b" font-size="10" font-weight="650" font-family="system-ui, sans-serif">Private key material</text>
+  <text x="126" y="275" text-anchor="middle" fill="#5b6d62" font-size="9" font-family="system-ui, sans-serif">Keystore / secure local store</text>
+
+  <rect x="286" y="106" width="192" height="202" rx="6" fill="#f3f5f3" stroke="#bdc5c0"/>
+  <rect x="302" y="122" width="64" height="18" rx="2" fill="#e1e9e3"/>
+  <text x="334" y="135" text-anchor="middle" fill="#43594c" font-size="9" font-family="ui-monospace, monospace">PAIRING</text>
+  <text x="302" y="172" fill="#252c28" font-size="14" font-weight="650" font-family="system-ui, sans-serif">Device verification</text>
+  <text x="302" y="197" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Short-lived QR / code</text>
+  <text x="302" y="215" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Authenticated key exchange</text>
+  <text x="302" y="278" fill="#52645a" font-size="10" font-weight="650" font-family="system-ui, sans-serif">User confirms both devices</text>
+
+  <rect x="544" y="106" width="192" height="202" rx="6" fill="#f3f5f3" stroke="#bdc5c0"/>
+  <rect x="560" y="122" width="52" height="18" rx="2" fill="#e6e8ed"/>
+  <text x="586" y="135" text-anchor="middle" fill="#525c6f" font-size="9" font-family="ui-monospace, monospace">RELAY</text>
+  <text x="560" y="172" fill="#252c28" font-size="14" font-weight="650" font-family="system-ui, sans-serif">Kotlin relay</text>
+  <text x="560" y="197" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Stores opaque envelopes</text>
+  <text x="560" y="215" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Forwards ciphertext only</text>
+  <rect x="560" y="238" width="160" height="48" rx="4" fill="#ffffff" stroke="#aab5ad"/>
+  <text x="640" y="258" text-anchor="middle" fill="#43594c" font-size="10" font-weight="650" font-family="system-ui, sans-serif">No private keys</text>
+  <text x="640" y="275" text-anchor="middle" fill="#66706b" font-size="9" font-family="system-ui, sans-serif">No plaintext records</text>
+
+  <rect x="802" y="106" width="192" height="202" rx="6" fill="#f3f5f3" stroke="#bdc5c0"/>
+  <rect x="818" y="122" width="64" height="18" rx="2" fill="#e1e9e3"/>
+  <text x="850" y="135" text-anchor="middle" fill="#43594c" font-size="9" font-family="ui-monospace, monospace">DEVICE B</text>
+  <text x="818" y="172" fill="#252c28" font-size="14" font-weight="650" font-family="system-ui, sans-serif">New device</text>
+  <text x="818" y="197" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Fetch ciphertext</text>
+  <text x="818" y="215" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Authenticate and decrypt</text>
+  <rect x="818" y="238" width="160" height="48" rx="4" fill="#edf3ee" stroke="#9eafa3"/>
+  <text x="898" y="258" text-anchor="middle" fill="#33473b" font-size="10" font-weight="650" font-family="system-ui, sans-serif">Private key material</text>
+  <text x="898" y="275" text-anchor="middle" fill="#5b6d62" font-size="9" font-family="system-ui, sans-serif">Local only</text>
+
+  <path d="M110 336 V374 H898 V336" fill="none" stroke="#8b9290" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#sync-arrow-dashed)"/>
+  <rect x="362" y="356" width="284" height="32" rx="3" fill="#fbfbfa"/>
+  <text x="504" y="377" text-anchor="middle" fill="#58635d" font-size="10" font-family="system-ui, sans-serif">Revocation → new key epoch for future sync</text>
+  <text x="32" y="420" fill="#69736d" font-size="10" font-family="ui-monospace, monospace">SYNC IS OPTIONAL · ENCRYPTION IS NOT</text>
+</svg>

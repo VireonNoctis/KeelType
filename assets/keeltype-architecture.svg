@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1160 560" role="img" aria-labelledby="architecture-title architecture-desc">
+  <title id="architecture-title">KeelType system architecture</title>
+  <desc id="architecture-desc">The Android host editor connects to the native Kotlin keyboard. The Android application owns the input method, local language engine and encrypted on-device store. A separate React companion manages devices. A Kotlin relay stores and forwards end-to-end encrypted envelopes without decryption keys or typed text.</desc>
+  <defs>
+    <marker id="arch-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6" fill="none" stroke="#66736c" stroke-width="1.2"/>
+    </marker>
+    <marker id="arch-arrow-muted" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6" fill="none" stroke="#8b9290" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1158" height="558" rx="8" fill="#fbfbfa" stroke="#d9ddda"/>
+  <text x="34" y="38" fill="#222927" font-size="12" font-family="system-ui, sans-serif" font-weight="650" letter-spacing="1.2">RUNTIME BOUNDARIES</text>
+  <text x="1124" y="38" text-anchor="end" fill="#707975" font-size="11" font-family="ui-monospace, monospace">TARGET ARCHITECTURE</text>
+
+  <path d="M240 160 H282" fill="none" stroke="#66736c" stroke-width="1.6" marker-end="url(#arch-arrow)"/>
+  <text x="261" y="148" text-anchor="middle" fill="#65716b" font-size="10" font-family="system-ui, sans-serif">IME API</text>
+  <path d="M618 180 H677" fill="none" stroke="#8b9290" stroke-width="1.4" stroke-dasharray="5 5" marker-end="url(#arch-arrow-muted)"/>
+  <text x="648" y="167" text-anchor="middle" fill="#65716b" font-size="10" font-family="system-ui, sans-serif">management</text>
+  <path d="M859 180 H915" fill="none" stroke="#8b9290" stroke-width="1.4" stroke-dasharray="5 5" marker-end="url(#arch-arrow-muted)"/>
+  <text x="886" y="167" text-anchor="middle" fill="#65716b" font-size="10" font-family="system-ui, sans-serif">HTTPS</text>
+  <path d="M620 355 H913" fill="none" stroke="#66736c" stroke-width="1.8" stroke-dasharray="7 4" marker-end="url(#arch-arrow)"/>
+  <text x="768" y="342" text-anchor="middle" fill="#52645a" font-size="11" font-family="system-ui, sans-serif" font-weight="600">Encrypted sync envelopes only</text>
+  <path d="M1020 276 V354 H620" fill="none" stroke="#8b9290" stroke-width="1.3" stroke-dasharray="4 5" marker-end="url(#arch-arrow-muted)"/>
+  <text x="1032" y="319" fill="#707975" font-size="10" font-family="system-ui, sans-serif">ciphertext</text>
+
+  <rect x="34" y="112" width="206" height="96" rx="6" fill="#f3f5f3" stroke="#bdc5c0"/>
+  <rect x="48" y="126" width="40" height="18" rx="2" fill="#e2e7e3"/>
+  <text x="68" y="139" text-anchor="middle" fill="#53645a" font-size="9" font-family="ui-monospace, monospace">HOST</text>
+  <text x="48" y="169" fill="#242a27" font-size="15" font-weight="650" font-family="system-ui, sans-serif">Android editor</text>
+  <text x="48" y="188" fill="#66706b" font-size="11" font-family="system-ui, sans-serif">Focused application field</text>
+
+  <rect x="282" y="78" width="336" height="360" rx="8" fill="#f8faf8" stroke="#9eaaa2" stroke-width="1.5"/>
+  <rect x="300" y="96" width="68" height="18" rx="2" fill="#dfe9e2"/>
+  <text x="334" y="109" text-anchor="middle" fill="#43594c" font-size="9" font-family="ui-monospace, monospace">ANDROID</text>
+  <text x="300" y="142" fill="#222927" font-size="17" font-weight="650" font-family="system-ui, sans-serif">KeelType app</text>
+  <text x="300" y="163" fill="#66706b" font-size="11" font-family="system-ui, sans-serif">Native Kotlin · no web runtime</text>
+
+  <rect x="300" y="188" width="300" height="62" rx="5" fill="#ffffff" stroke="#c7cfca"/>
+  <text x="316" y="213" fill="#252c28" font-size="13" font-weight="600" font-family="system-ui, sans-serif">InputMethodService</text>
+  <text x="316" y="233" fill="#6a746f" font-size="10" font-family="ui-monospace, monospace">keyboard UI · editor adapter</text>
+  <rect x="300" y="264" width="300" height="62" rx="5" fill="#ffffff" stroke="#c7cfca"/>
+  <text x="316" y="289" fill="#252c28" font-size="13" font-weight="600" font-family="system-ui, sans-serif">Local language engine</text>
+  <text x="316" y="309" fill="#6a746f" font-size="10" font-family="ui-monospace, monospace">dictionary · prediction · correction</text>
+  <rect x="300" y="340" width="300" height="76" rx="5" fill="#edf3ee" stroke="#9eafa3"/>
+  <text x="316" y="367" fill="#33473b" font-size="13" font-weight="650" font-family="system-ui, sans-serif">Encrypted local store</text>
+  <text x="316" y="388" fill="#5b6d62" font-size="10" font-family="ui-monospace, monospace">Keystore-backed keys · authenticated data</text>
+  <text x="316" y="403" fill="#5b6d62" font-size="10" font-family="system-ui, sans-serif">Personal records only · no raw sentence history</text>
+
+  <rect x="677" y="112" width="182" height="136" rx="6" fill="#f3f5f3" stroke="#bdc5c0"/>
+  <rect x="692" y="126" width="50" height="18" rx="2" fill="#e6e8ed"/>
+  <text x="717" y="139" text-anchor="middle" fill="#525c6f" font-size="9" font-family="ui-monospace, monospace">WEB</text>
+  <text x="692" y="174" fill="#252c28" font-size="14" font-weight="650" font-family="system-ui, sans-serif">React companion</text>
+  <text x="692" y="194" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Device pairing and management</text>
+  <text x="692" y="211" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">No typed content or plaintext keys</text>
+  <text x="692" y="231" fill="#66706b" font-size="9" font-family="ui-monospace, monospace">SEPARATE WEB RUNTIME</text>
+
+  <rect x="915" y="112" width="212" height="164" rx="6" fill="#f3f5f3" stroke="#bdc5c0"/>
+  <rect x="930" y="126" width="50" height="18" rx="2" fill="#e6e8ed"/>
+  <text x="955" y="139" text-anchor="middle" fill="#525c6f" font-size="9" font-family="ui-monospace, monospace">SERVER</text>
+  <text x="930" y="174" fill="#252c28" font-size="14" font-weight="650" font-family="system-ui, sans-serif">Kotlin relay</text>
+  <text x="930" y="194" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Ciphertext storage and delivery</text>
+  <text x="930" y="211" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Opaque IDs and bounded metadata</text>
+  <rect x="930" y="230" width="181" height="28" rx="3" fill="#ffffff" stroke="#aab5ad"/>
+  <text x="1020" y="248" text-anchor="middle" fill="#43594c" font-size="10" font-weight="650" font-family="system-ui, sans-serif">NO DECRYPTION KEYS</text>
+
+  <rect x="913" y="354" width="214" height="68" rx="6" fill="#ffffff" stroke="#9eaaa2"/>
+  <text x="930" y="379" fill="#252c28" font-size="13" font-weight="650" font-family="system-ui, sans-serif">Other authorised device</text>
+  <text x="930" y="399" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Decrypts locally after pairing</text>
+  <text x="34" y="504" fill="#69736d" font-size="10" font-family="ui-monospace, monospace">LOCAL INPUT PATH</text>
+  <text x="34" y="524" fill="#29302c" font-size="12" font-family="system-ui, sans-serif">Host editor ↔ Android IME. No relay, web runtime or network request is part of ordinary typing.</text>
+</svg>

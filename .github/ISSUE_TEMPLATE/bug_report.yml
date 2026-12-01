@@ -1,55 +1,79 @@
 name: Bug report
-description: Report a reproducible problem.
+description: Report a reproducible KeelType issue.
 title: "[Bug] "
 body:
   - type: markdown
     attributes:
       value: |
-        Please remove secrets and personal data from examples, logs, and screenshots.
+        Never include real text typed into other applications, passwords, one-time codes, clipboard contents, voice transcripts, recovery codes, private keys or screenshots containing sensitive information. Use synthetic content only. Report vulnerabilities privately through SECURITY.md.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - Android keyboard / IME
+        - Text editing / InputConnection
+        - Autocorrect / suggestions / language
+        - Layout / gestures / swipe
+        - Emoji / stickers / clipboard
+        - Voice / handwriting
+        - Privacy / local encryption
+        - Device pairing / synchronisation
+        - Kotlin relay
+        - React companion
+        - Build / installation
+        - Documentation
+    validations:
+      required: true
   - type: textarea
     id: summary
     attributes:
       label: What happened?
-      description: Describe the problem and its impact.
-      placeholder: A clear description of the issue.
+      description: Explain the behaviour and impact without including typed content.
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
       label: Steps to reproduce
-      description: Provide the smallest reliable reproduction.
+      description: Use a synthetic test string and avoid sensitive fields or personal data.
       placeholder: |
-        1. Start the application...
-        2. Run...
-        3. Observe...
+        1. Open a test application and focus a non-sensitive field.
+        2. Enable the relevant setting.
+        3. Observe the behaviour.
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Expected behavior
+      label: Expected behaviour
     validations:
       required: true
   - type: textarea
     id: actual
     attributes:
-      label: Actual behavior
+      label: Actual behaviour
     validations:
       required: true
   - type: input
-    id: version
+    id: app-version
     attributes:
-      label: Version or commit
-      placeholder: Version number or commit SHA
+      label: KeelType version or commit
+  - type: input
+    id: android-version
+    attributes:
+      label: Android version / API level
+  - type: input
+    id: device
+    attributes:
+      label: Device model / memory class
   - type: textarea
     id: environment
     attributes:
-      label: Environment
-      description: OS, runtime, browser, device, or other relevant details.
+      label: Additional environment details
   - type: textarea
     id: logs
     attributes:
-      label: Relevant logs
-      description: Redact credentials, tokens, private URLs, and personal data.
+      label: Sanitised logs
+      description: Remove text, passwords, tokens, identifiers, clipboard content and personal data.
       render: text

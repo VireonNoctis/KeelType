@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Validate the template's own configuration without third-party packages."""
+"""Validate KeelType's repository contract with Python's standard library."""
 
 from __future__ import annotations
 
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,30 +15,108 @@ CONFIG_FILES = (
     ".vscode/extensions.json",
     ".vscode/settings.json",
 )
+REQUIRED_FILES = (
+    "README.md",
+    "AGENTS.md",
+    "docs/PRODUCT_SPEC.md",
+    "docs/FEATURE_CATALOG.md",
+    "docs/ARCHITECTURE.md",
+    "docs/INPUT_PIPELINE.md",
+    "docs/SECURITY_MODEL.md",
+    "docs/PRIVACY.md",
+    "docs/ENCRYPTED_SYNC.md",
+    "docs/LANGUAGE_ENGINE.md",
+    "docs/PERFORMANCE.md",
+    "docs/ACCESSIBILITY.md",
+    "docs/ROADMAP.md",
+    "docs/PROJECT_SETUP.md",
+    "docs/DIAGRAMS.md",
+    "docs/REFERENCES.md",
+    "docs/DECISIONS/README.md",
+    "docs/DECISIONS/0001-platform-boundaries.md",
+    "docs/DECISIONS/0002-mandatory-encryption.md",
+    "docs/DECISIONS/0003-free-product.md",
+    "docs/DECISIONS/0004-small-footprint.md",
+    "docs/DECISIONS/0005-local-first-language-engine.md",
+)
+REQUIRED_SVGS = (
+    "assets/keeltype-architecture.svg",
+    "assets/keeltype-input-lifecycle.svg",
+    "assets/keeltype-encrypted-sync.svg",
+)
 WORKFLOW_DIR = Path(".github/workflows")
 ACTION_REFERENCE = re.compile(r"^[0-9a-fA-F]{40}$")
+EXTERNAL_REFERENCE = re.compile(r"^(?:https?:)?//", re.IGNORECASE)
 
 
 def validate_json_files() -> list[str]:
     errors: list[str] = []
-
     for relative_path in CONFIG_FILES:
         path = ROOT / relative_path
         if not path.exists():
             continue
-
         try:
             json.loads(path.read_text(encoding="utf-8"))
         except (OSError, UnicodeError, json.JSONDecodeError) as exc:
             errors.append(f"{relative_path}: invalid JSON ({exc})")
+    return errors
 
+
+def validate_required_files() -> list[str]:
+    return [
+        f"{relative_path}: required project contract file is missing"
+        for relative_path in REQUIRED_FILES + REQUIRED_SVGS
+        if not (ROOT / relative_path).is_file()
+    ]
+
+
+def validate_product_contract() -> list[str]:
+    errors: list[str] = []
+    checks = {
+        "README.md": (
+            "free for everyone",
+            "end-to-end encryption",
+            "does not yet contain a runnable",
+        ),
+        "docs/PRODUCT_SPEC.md": (
+            "Always free",
+            "Local-first",
+            "Encrypted by default",
+        ),
+        "docs/SECURITY_MODEL.md": (
+            "Encryption is always enabled",
+            "plaintext fallback",
+            "independently reviewed",
+        ),
+        "docs/ENCRYPTED_SYNC.md": (
+            "encryption is mandatory",
+            "ciphertext",
+            "revoked",
+        ),
+        "AGENTS.md": (
+            "KeelType-specific rules (binding)",
+            "No plaintext keystrokes",
+            "encryption is not optional",
+        ),
+    }
+    for relative_path, phrases in checks.items():
+        path = ROOT / relative_path
+        if not path.is_file():
+            continue
+        try:
+            content = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            errors.append(f"{relative_path}: cannot read contract ({exc})")
+            continue
+        for phrase in phrases:
+            if phrase.casefold() not in content.casefold():
+                errors.append(f"{relative_path}: product contract is missing {phrase!r}")
     return errors
 
 
 def validate_action_pins() -> list[str]:
     errors: list[str] = []
     workflow_root = ROOT / WORKFLOW_DIR
-
     if not workflow_root.exists():
         return errors
 
@@ -52,38 +131,85 @@ def validate_action_pins() -> list[str]:
             stripped = line.strip()
             if not stripped.startswith("uses:"):
                 continue
-
-            reference = stripped.split(":", 1)[1].split("#", 1)[0].strip().strip("'\"")
+            reference = stripped.split(":", 1)[1].split("#", 1)[0].strip().strip("'").strip('"')
             if reference.startswith(("./", "docker://")):
                 continue
-
             if "@" not in reference:
                 errors.append(
                     f"{path.relative_to(ROOT)}:{line_number}: "
                     f"Action reference is not pinned: {reference}"
                 )
                 continue
-
             revision = reference.rsplit("@", 1)[1]
             if not ACTION_REFERENCE.fullmatch(revision):
                 errors.append(
                     f"{path.relative_to(ROOT)}:{line_number}: "
                     f"Action must use a full 40-character commit SHA: {reference}"
                 )
+    return errors
+
+
+def local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1]
+
+
+def validate_svg_accessibility() -> list[str]:
+    errors: list[str] = []
+    for relative_path in REQUIRED_SVGS:
+        path = ROOT / relative_path
+        if not path.is_file():
+            continue
+        try:
+            root = ET.parse(path).getroot()
+        except (OSError, ET.ParseError) as exc:
+            errors.append(f"{relative_path}: invalid SVG/XML ({exc})")
+            continue
+
+        if local_name(root.tag) != "svg":
+            errors.append(f"{relative_path}: root element must be <svg>")
+            continue
+        if root.attrib.get("role") != "img":
+            errors.append(f"{relative_path}: root must declare role=\"img\"")
+        if not root.attrib.get("viewBox"):
+            errors.append(f"{relative_path}: responsive viewBox is required")
+
+        labelled_by = root.attrib.get("aria-labelledby", "").split()
+        ids = {element.attrib["id"] for element in root.iter() if "id" in element.attrib}
+        if not labelled_by or any(identifier not in ids for identifier in labelled_by):
+            errors.append(f"{relative_path}: aria-labelledby must reference existing IDs")
+
+        elements = list(root.iter())
+        if not any(local_name(element.tag) == "title" for element in elements):
+            errors.append(f"{relative_path}: accessible <title> is required")
+        if not any(local_name(element.tag) == "desc" for element in elements):
+            errors.append(f"{relative_path}: accessible <desc> is required")
+
+        for element in elements:
+            tag = local_name(element.tag)
+            if tag in {"script", "foreignObject"}:
+                errors.append(f"{relative_path}: disallowed <{tag}> element")
+            for attribute in ("href", "{http://www.w3.org/1999/xlink}href"):
+                value = element.attrib.get(attribute, "").strip()
+                if value and EXTERNAL_REFERENCE.match(value):
+                    errors.append(f"{relative_path}: external SVG resource is not allowed")
 
     return errors
 
 
 def main() -> int:
-    errors = validate_json_files()
+    errors: list[str] = []
+    errors.extend(validate_json_files())
+    errors.extend(validate_required_files())
+    errors.extend(validate_product_contract())
     errors.extend(validate_action_pins())
+    errors.extend(validate_svg_accessibility())
 
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
 
-    print("Repository configuration checks passed.")
+    print("KeelType repository contract checks passed.")
     return 0
 
 

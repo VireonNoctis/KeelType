@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1180 470" role="img" aria-labelledby="input-title input-desc">
+  <title id="input-title">KeelType input session and field policy</title>
+  <desc id="input-desc">Android provides editor metadata to the field policy. Secure or unknown fields use a restricted keyboard path with no contextual learning. Eligible fields can use local language candidates and encrypted minimal learning. Both paths commit user-selected text through the active InputConnection. Session teardown discards transient context.</desc>
+  <defs>
+    <marker id="input-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#67746b" stroke-width="1.2"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1178" height="468" rx="8" fill="#fbfbfa" stroke="#d9ddda"/>
+  <text x="32" y="38" fill="#222927" font-size="12" font-family="system-ui, sans-serif" font-weight="650" letter-spacing="1.1">INPUT SESSION</text>
+  <text x="1148" y="38" text-anchor="end" fill="#707975" font-size="10" font-family="ui-monospace, monospace">FIELD POLICY FIRST</text>
+
+  <g fill="none" stroke="#67746b" stroke-width="1.5" marker-end="url(#input-arrow)">
+    <path d="M210 206 H258"/>
+    <path d="M450 206 H492"/>
+    <path d="M670 172 H712 V116 H754"/>
+    <path d="M670 238 H712 V308 H754"/>
+    <path d="M948 116 H985 V206 H1020"/>
+    <path d="M948 308 H985 V224 H1020"/>
+    <path d="M1102 248 V375 H1020"/>
+  </g>
+  <path d="M850 158 V267" stroke="#67746b" stroke-width="1.2" stroke-dasharray="5 4" fill="none"/>
+  <text x="864" y="215" fill="#66716b" font-size="10" font-family="system-ui, sans-serif">no learning</text>
+
+  <rect x="32" y="164" width="178" height="84" rx="6" fill="#f3f5f3" stroke="#bdc5c0"/>
+  <text x="48" y="193" fill="#252c28" font-size="13" font-weight="650" font-family="system-ui, sans-serif">Android editor</text>
+  <text x="48" y="214" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">EditorInfo + session start</text>
+  <text x="48" y="232" fill="#66706b" font-size="9" font-family="ui-monospace, monospace">onStartInput</text>
+
+  <rect x="258" y="164" width="192" height="84" rx="6" fill="#f3f5f3" stroke="#bdc5c0"/>
+  <text x="274" y="193" fill="#252c28" font-size="13" font-weight="650" font-family="system-ui, sans-serif">Field policy</text>
+  <text x="274" y="214" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Input type + privacy flags</text>
+  <text x="274" y="232" fill="#66706b" font-size="9" font-family="ui-monospace, monospace">classify before context use</text>
+
+  <path d="M492 206 L526 206 L560 172 L594 206 L560 240 Z" fill="#eef2ee" stroke="#aab5ad"/>
+  <text x="560" y="202" text-anchor="middle" fill="#35443a" font-size="11" font-weight="650" font-family="system-ui, sans-serif">Sensitive?</text>
+  <text x="560" y="218" text-anchor="middle" fill="#5e6b63" font-size="9" font-family="system-ui, sans-serif">yes / unknown</text>
+
+  <rect x="754" y="72" width="194" height="88" rx="6" fill="#f3f5f3" stroke="#bdc5c0"/>
+  <text x="770" y="102" fill="#252c28" font-size="13" font-weight="650" font-family="system-ui, sans-serif">Restricted path</text>
+  <text x="770" y="123" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">No learning or context</text>
+  <text x="770" y="141" fill="#66706b" font-size="9" font-family="ui-monospace, monospace">password / private / unknown</text>
+
+  <rect x="754" y="266" width="194" height="88" rx="6" fill="#edf3ee" stroke="#9eafa3"/>
+  <text x="770" y="296" fill="#33473b" font-size="13" font-weight="650" font-family="system-ui, sans-serif">Eligible local path</text>
+  <text x="770" y="317" fill="#5b6d62" font-size="10" font-family="system-ui, sans-serif">Bounded context + candidates</text>
+  <text x="770" y="335" fill="#5b6d62" font-size="9" font-family="ui-monospace, monospace">no network inference</text>
+
+  <rect x="1020" y="164" width="128" height="84" rx="6" fill="#ffffff" stroke="#9eaaa2"/>
+  <text x="1034" y="193" fill="#252c28" font-size="13" font-weight="650" font-family="system-ui, sans-serif">InputConnection</text>
+  <text x="1034" y="214" fill="#66706b" font-size="10" font-family="system-ui, sans-serif">Compose / commit</text>
+  <text x="1034" y="232" fill="#66706b" font-size="9" font-family="ui-monospace, monospace">current editor only</text>
+
+  <rect x="754" y="375" width="266" height="58" rx="6" fill="#edf3ee" stroke="#9eafa3"/>
+  <text x="770" y="399" fill="#33473b" font-size="12" font-weight="650" font-family="system-ui, sans-serif">Encrypted personalisation store</text>
+  <text x="770" y="418" fill="#5b6d62" font-size="9" font-family="ui-monospace, monospace">minimal word-level signals only</text>
+
+  <text x="32" y="408" fill="#69736d" font-size="10" font-family="ui-monospace, monospace">SESSION END</text>
+  <text x="32" y="429" fill="#29302c" font-size="11" font-family="system-ui, sans-serif">Clear transient context, cancel stale work, release editor references.</text>
+</svg>

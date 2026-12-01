@@ -1,14 +1,25 @@
+
 # Support
 
-Before requesting help:
+KeelType is currently at product-specification stage. There is no released keyboard application yet.
 
-1. Read the README and the relevant documentation.
-2. Search existing issues and discussions for the same question.
-3. Confirm the behavior against the latest supported version.
-4. Remove credentials, tokens, personal data, and other sensitive information from logs.
+## Before opening a support issue
 
-Use GitHub Issues for reproducible bugs and actionable feature requests. Use Discussions for general questions when the repository has Discussions enabled.
+- Check the README, roadmap and relevant technical documentation.
+- Search existing issues for the same question.
+- Include the repository commit or app version when applicable.
+- Describe the Android version, device class and affected component.
+- Provide the expected and observed behaviour.
 
-For suspected security vulnerabilities, follow [SECURITY.md](SECURITY.md) instead of opening a public issue. For private support or conduct reports, use the maintainers' privately published contact route. Maintainers should publish a secure contact route before opening public community participation.
+## Protect private input
 
-When asking for help, include the environment, relevant versions, the exact command or action, expected behavior, actual behavior, and a minimal reproduction where possible.
+Never paste real text typed into another app, passwords, one-time codes, clipboard contents, voice transcripts, recovery codes, private keys or screenshots containing sensitive content. Use a short synthetic example that reproduces the behaviour.
+
+## Where to report
+
+- Reproducible product bugs: GitHub Issues using the bug report template.
+- Focused improvements: GitHub Issues using the feature request template.
+- General project questions: GitHub Discussions when enabled.
+- Suspected vulnerabilities: follow [SECURITY.md](SECURITY.md) and report privately.
+
+Do not use a public issue to disclose a security vulnerability or personal information.

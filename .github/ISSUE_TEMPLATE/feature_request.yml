@@ -1,28 +1,55 @@
 name: Feature request
-description: Suggest a focused improvement.
+description: Propose a privacy-preserving KeelType capability.
 title: "[Feature] "
 body:
+  - type: markdown
+    attributes:
+      value: |
+        KeelType is always free. Requests for paid tiers, ads, tracking or cloud processing of typed content are outside the product direction.
   - type: textarea
     id: problem
     attributes:
-      label: Problem or opportunity
-      description: What limitation or user need would this address?
+      label: User need
+      description: What problem or input workflow needs improvement?
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Proposed solution
-      description: Describe the behavior you would expect.
+      label: Proposed behaviour
+      description: Describe the interaction and its expected result.
     validations:
       required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Primary runtime
+      options:
+        - Android keyboard
+        - Language pack / local engine
+        - React companion
+        - Kotlin relay
+        - Cross-cutting
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy and security impact
+      description: What input context, personal data, permissions, storage or network access would this require?
+    validations:
+      required: true
+  - type: textarea
+    id: performance
+    attributes:
+      label: Storage and performance impact
+      description: Consider download size, installed size, memory, latency, battery and optional assets.
   - type: textarea
     id: alternatives
     attributes:
       label: Alternatives considered
-      description: Include existing workarounds or other approaches.
   - type: textarea
-    id: impact
+    id: acceptance
     attributes:
-      label: Impact and trade-offs
-      description: Who benefits, and what complexity or maintenance cost might this add?
+      label: Acceptance criteria
+      description: Include offline, accessibility and failure behaviour where relevant.

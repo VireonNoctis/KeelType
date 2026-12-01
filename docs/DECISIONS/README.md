@@ -1,33 +1,20 @@
-# Architecture Decision Records
 
-Use an Architecture Decision Record (ADR) for decisions that are expensive to reverse or that affect multiple parts of the project.
+# Architecture decision records
 
-Keep each record short and include the context, decision, alternatives, and consequences. Do not create an ADR for routine implementation details.
+This directory records decisions that affect more than one component, are costly to reverse or establish a security/product invariant.
 
-## Create a record
+## Index
 
-Copy the structure below into a new file named `NNNN-short-title.md`.
+| ADR | Status | Decision |
+| --- | --- | --- |
+| [0001](0001-platform-boundaries.md) | Accepted | Native Android keyboard; separate React companion and Kotlin relay. |
+| [0002](0002-mandatory-encryption.md) | Accepted policy; crypto details pending review | Encryption at rest always on; sync always E2EE. |
+| [0003](0003-free-product.md) | Accepted | No paid tiers, ads, subscriptions or data monetisation. |
+| [0004](0004-small-footprint.md) | Accepted | Lightweight native base app with modular language packs. |
+| [0005](0005-local-first-language-engine.md) | Accepted | Typing intelligence runs locally and never sends editor content to a server. |
 
-```markdown
-# NNNN. Decision title
+## Record format
 
-- Status: Proposed | Accepted | Superseded | Deprecated
-- Date: YYYY-MM-DD
-- Owners: Project maintainers
+Each record contains status, date, context, decision, alternatives, consequences and follow-up constraints. Update the index whenever an ADR is added, superseded or deprecated.
 
-## Context
-
-What problem or constraint requires a decision?
-
-## Decision
-
-What was chosen, and why?
-
-## Alternatives
-
-What realistic alternatives were considered?
-
-## Consequences
-
-What becomes easier, harder, or constrained by this decision?
-```
+Use Proposed when the trade-off still needs user or specialist approval. Do not convert an implementation assumption into an accepted decision without evidence.

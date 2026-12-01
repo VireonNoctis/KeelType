@@ -1,83 +1,74 @@
-# Project Name
+# KeelType
 
-> Replace this sentence with a clear, one-line description of what this project does.
+> Your words. Your device. Your privacy.
 
-A clean, language-neutral foundation for building and maintaining software projects. It gives every new repository a consistent development environment, sensible defaults, quality checks, and security hygiene without choosing your architecture or dependencies for you.
+KeelType is a lightweight, privacy-first Android keyboard built around fast native input, useful language tools, broad customisation and strict data boundaries. It is designed to work offline, keep personal data encrypted on-device and synchronise supported settings through end-to-end encryption.
 
-## Start here
+KeelType is **free for everyone**. There are no subscriptions, paid tiers, premium features, advertisements or in-app purchases.
 
-1. Rename the project and rewrite this README so it describes the actual product.
-2. Read [the project setup checklist](docs/PROJECT_SETUP.md).
-3. Choose the language, runtime versions, package manager, and application structure.
-4. Add the real build, test, lint, and formatting commands to the CI workflow.
-5. Choose and add a license before publishing or distributing the project.
-6. Remove anything that does not belong in this project.
+<figure>
+  <img src="assets/keeltype-architecture.svg" alt="KeelType architecture showing the native Android keyboard, encrypted local data, React companion and ciphertext-only relay." />
+  <figcaption>Separate runtimes. One local-first product. The relay never receives plaintext typing data.</figcaption>
+</figure>
 
-## Development environment
+> **Project status:** specification and architecture baseline. The repository does not yet contain a runnable Android app, web companion or relay service. The documents below define what will be built; they are not claims that those features already exist.
 
-**GitHub Codespaces** is ready to use through `.devcontainer/devcontainer.json`. The workspace uses the Dev Containers Universal image so you can start with a broad set of common development tools, then add only the runtime-specific tooling your project needs.
+## Product commitments
 
-For local development, use your preferred editor. The repository includes:
+- Native Kotlin Android input method. No React Native runtime or embedded web application in the keyboard.
+- Offline typing, dictionaries, autocorrect and prediction.
+- Personal data encrypted at rest by default.
+- End-to-end encryption is mandatory for every synchronised personal-data payload.
+- No raw keystrokes, surrounding text, voice recordings or typed content are sent to KeelType infrastructure.
+- Sensitive fields disable learning and history.
+- No advertising, tracking, paid features, subscriptions or data monetisation.
+- Small base installation; dictionaries and advanced models are modular downloads.
+- A separate React + TypeScript companion handles device and synchronisation management. It is not in the keyboard input path.
 
-- `.editorconfig` and `.gitattributes` for consistent files.
-- `.vscode/` recommendations and shared workspace settings.
-- `.pre-commit-config.yaml` for common hygiene checks.
-- `AGENTS.md` with guidance for coding agents and contributors.
+## Planned capabilities
 
-## Quality and automation
+A full keyboard experience is in scope: multilingual layouts, suggestions, autocorrect, next-word prediction, swipe typing, punctuation and editing gestures, emoji search, stickers and GIFs, clipboard tools, snippets, voice input, handwriting, themes, accessibility and device synchronisation. The complete inventory and delivery status live in [the feature catalogue](docs/FEATURE_CATALOG.md).
 
-| Tooling | Purpose |
-| --- | --- |
-| GitHub Actions | Validates the starter configuration on pushes and pull requests. |
-| OpenSSF Scorecard | Periodically evaluates repository security practices. |
-| Dependabot | Keeps GitHub Actions dependencies up to date. |
-| Pre-commit | Catches whitespace, malformed config, merge markers, and private-key mistakes before commits. |
-| `scripts/validate.py` | Checks the template's own JSON configuration and pinned workflow actions. |
+## Architecture at a glance
 
-These checks are a baseline, not a substitute for project tests. Add your language's formatter, linter, type checker, unit tests, integration tests, and build to `.github/workflows/ci.yml` once the stack is chosen. Keep required checks fast, deterministic, and reproducible.
+| Runtime | Technology | Responsibility |
+| --- | --- | --- |
+| Android application | Kotlin, Android SDK | Keyboard service, settings, local language engine, encrypted local data |
+| Companion web app | React, TypeScript | Device pairing and management, recovery guidance, documentation |
+| Sync relay | Kotlin server | Stores and delivers opaque encrypted envelopes; never decrypts them |
+| Language assets | Versioned data packs | Dictionaries, language metadata and optional on-device models |
 
-### Run the baseline checks
+The keyboard must remain useful when the companion, relay or network is unavailable. See [architecture](docs/ARCHITECTURE.md), [input processing](docs/INPUT_PIPELINE.md) and [encrypted synchronisation](docs/ENCRYPTED_SYNC.md).
+
+## Documentation
+
+- [Product specification](docs/PRODUCT_SPEC.md) — goals, constraints and acceptance criteria.
+- [Feature catalogue](docs/FEATURE_CATALOG.md) — complete planned keyboard capabilities.
+- [Input pipeline](docs/INPUT_PIPELINE.md) — how a field is classified and text is processed.
+- [Security model](docs/SECURITY_MODEL.md) — threat model, key handling and protected boundaries.
+- [Privacy model](docs/PRIVACY.md) — data inventory and network policy.
+- [Encrypted synchronisation](docs/ENCRYPTED_SYNC.md) — pairing, encrypted payloads, recovery and revocation.
+- [Language engine](docs/LANGUAGE_ENGINE.md) — local prediction and modular language packs.
+- [Performance budgets](docs/PERFORMANCE.md) — storage, latency, memory and battery targets.
+- [Accessibility](docs/ACCESSIBILITY.md) — input, visual, motor and language requirements.
+- [Roadmap](docs/ROADMAP.md) — delivery sequence and release gates.
+- [Architecture decisions](docs/DECISIONS/README.md) — accepted and pending decisions.
+- [Reference notes](docs/REFERENCES.md) — primary platform and design documentation.
+
+## Repository setup
+
+This is currently a documentation-first repository. Follow [the implementation setup plan](docs/PROJECT_SETUP.md) before introducing build files or application source. Do not invent build, test or release commands before their corresponding projects exist.
+
+The current repository contract check is:
 
 ```bash
 python3 scripts/validate.py
 ```
 
-Install the optional local Git hooks:
+## Design direction
 
-```bash
-python3 -m pip install pre-commit
-pre-commit install
-pre-commit run --all-files
-```
+Minimal, readable, responsive and accessibility-led. The keyboard itself prioritises touch accuracy, legibility and low latency over decorative effects. Repository diagrams use the custom monochrome profile in [Diagram standards](docs/DIAGRAMS.md). No Google Fonts, external diagram assets or decorative diagram shadows.
 
-## Repository map
+## Licensing
 
-```text
-.
-├── .devcontainer/       Codespaces and Dev Container setup
-├── .github/             CI, security automation, issue and PR templates
-├── .vscode/             Shared editor settings and recommendations
-├── docs/                Setup notes, architecture, and decision records
-├── scripts/             Small, dependency-free developer utilities
-├── AGENTS.md            Guidance for coding agents
-├── CONTRIBUTING.md      Contribution workflow
-├── SECURITY.md          Vulnerability reporting guidance
-└── README.md            Project entry point
-```
-
-## Engineering principles
-
-- Prefer the smallest complete solution over unnecessary abstraction.
-- Keep dependencies intentional and explain non-obvious choices.
-- Make changes reviewable; avoid unrelated formatting or churn.
-- Treat errors, permissions, input validation, and secrets as first-class concerns.
-- Document real decisions and trade-offs, not speculative architecture.
-- Never claim a test, build, or security check passed unless it was actually run.
-
-## Security
-
-Do not commit credentials, private keys, tokens, production data, or local environment files. Keep secrets in the relevant deployment platform's secret manager. See [SECURITY.md](SECURITY.md) for reporting guidance and [the setup checklist](docs/PROJECT_SETUP.md) for recommended repository settings.
-
-## License
-
-No license is included intentionally. Choose the license that matches this project's ownership and distribution model, then add the complete license text and update this section. Until a license is added, do not assume others have permission to reuse or distribute the project.
+No software licence has been selected yet. Until a licence is added, do not assume that this repository grants permission to reuse, modify or distribute its contents. Free use of the eventual application does not by itself choose an open-source licence.
