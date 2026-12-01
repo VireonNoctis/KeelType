@@ -52,7 +52,7 @@ jobs:
           "$SDKMANAGER" --update
           "$SDKMANAGER" --install "cmdline-tools;latest"
           yes | "$SDKMANAGER" --licenses
-          "$SDKMANAGER" --install "platforms;android-37" "build-tools;37.0.0"
+          "$SDKMANAGER" --channel=3 --install "platforms;android-37" "build-tools;37.0.0"
 
       - name: Download and verify Gradle 9.9.1
         run: |
