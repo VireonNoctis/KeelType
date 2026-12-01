@@ -67,6 +67,7 @@ def render(tokens: dict[str, Any], motion: dict[str, Any]) -> dict[Path, str]:
         for name, value in tokens["color"].items()
     )
     theme.extend([
+        f"  --radius-key-radius: {tokens['keyboard']['cornerRadius']}px;",
         "  --spacing: 4px;",
         f"  --spacing-key-height: {tokens['keyboard']['keyHeight']}px;",
         f"  --spacing-key-gap: {tokens['keyboard']['keyGap']}px;",
