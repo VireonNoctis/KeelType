@@ -158,6 +158,7 @@ def render(tokens: dict[str, Any], motion: dict[str, Any]) -> dict[Path, str]:
         f'    <dimen name="kt_key_gap">{tokens["keyboard"]["keyGap"]}dp</dimen>',
         f'    <dimen name="kt_key_side_inset">{tokens["keyboard"]["sideInset"]}dp</dimen>',
         f'    <dimen name="kt_key_row_gap">{tokens["keyboard"]["rowGap"]}dp</dimen>',
+        f'    <dimen name="kt_key_radius">{tokens["keyboard"]["cornerRadius"]}dp</dimen>',
         "</resources>",
         "",
     ])
