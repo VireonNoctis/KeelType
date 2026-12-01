@@ -60,7 +60,7 @@ android/
 └── gradle/libs.versions.toml
 ```
 
-The final application ID and Kotlin namespace are not selected yet. Replace the <namespace> segment with the real package path before the first Android source commit; do not invent a package name in advance.
+The final application ID and Kotlin namespace are not selected yet. Replace the `<namespace>` segment with the real package path before the first Android source commit; do not invent a package name in advance.
 
 | Area | Owns | Does not own |
 | --- | --- | --- |
@@ -187,17 +187,17 @@ A pack manifest records stable ID, locale/script/layout, schema version, source 
 
 | Responsibility | Canonical destination |
 | --- | --- |
-| IME service and lifecycle | android/app/src/main/kotlin/<namespace>/ime/ |
-| Key drawing, toolbar and layouts | android/app/src/main/kotlin/<namespace>/keyboard/ |
-| InputConnection, composition and gestures | android/app/src/main/kotlin/<namespace>/input/ |
-| Dictionaries, prediction and autocorrect | android/app/src/main/kotlin/<namespace>/language/ |
-| Clipboard, emoji, media, voice and writing tools | android/app/src/main/kotlin/<namespace>/features/ |
-| Setup and settings | android/app/src/main/kotlin/<namespace>/onboarding/ and settings/ |
-| Local encryption and personal records | android/app/src/main/kotlin/<namespace>/security/ and storage/ |
+| IME service and lifecycle | `android/app/src/main/kotlin/<namespace>/ime/` |
+| Key drawing, toolbar and layouts | `android/app/src/main/kotlin/<namespace>/keyboard/` |
+| InputConnection, composition and gestures | `android/app/src/main/kotlin/<namespace>/input/` |
+| Dictionaries, prediction and autocorrect | `android/app/src/main/kotlin/<namespace>/language/` |
+| Clipboard, emoji, media, voice and writing tools | `android/app/src/main/kotlin/<namespace>/features/` |
+| Setup and settings | `android/app/src/main/kotlin/<namespace>/onboarding/` and `settings/` |
+| Local encryption and personal records | `android/app/src/main/kotlin/<namespace>/security/` and `storage/` |
 | React prototypes | web/src/design-system/studio/ |
 | Shared visual values | design/tokens/ and design/motion/ |
 | Pairing and device screens | web/src/companion/ |
-| Ciphertext relay | server/src/main/kotlin/<namespace>/relay/ |
+| Ciphertext relay | `server/src/main/kotlin/<namespace>/relay/` |
 | Pack manifests and licences | language-packs/manifests/ and sources/ |
 | Cross-runtime and device tests | tests/ |
 
