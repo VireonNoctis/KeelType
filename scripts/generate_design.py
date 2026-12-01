@@ -90,7 +90,7 @@ def render(tokens: dict[str, Any], motion: dict[str, Any]) -> dict[Path, str]:
     durations = motion["duration"]
     animations = (
         ("key-ack", "keyPress", "key-ack"),
-        ("candidate-refresh", "candidateRefresh", "candidate-refresh"),
+        ("candidate-refresh", "candidate", "candidate-refresh"),
         ("control-response", "control", "control-response"),
         ("panel-transition", "panel", "panel-transition"),
         ("screen-transition", "screen", "screen-transition"),
