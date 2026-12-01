@@ -16,10 +16,10 @@ The repository now contains the Phase 1 design source, React workbench and nativ
 
 ## Android foundation
 
-- [x] Select Android Gradle Plugin 9.6.0, Gradle 9.9.1, built-in Kotlin, JDK 17 and API 37 toolchain.
+- [x] Select Android Gradle Plugin 9.5.0, Gradle 9.9.1, built-in Kotlin and JDK 17; API 37 remains the app default and API 36 is the verified CI build baseline.
 - [x] Create one application module and application ID/namespace (`dev.keeltype.app`).
 - [ ] Register InputMethodService and native settings/onboarding activity.
-- [ ] Select minSdk/targetSdk using release rules.
+- [x] Configure minSdk 26 and targetSdk 37 (API 36 is the current verified CI compile baseline).
 - [ ] Implement system settings handoff for enabling the IME.
 - [ ] Implement system input-method picker and verify active method on return.
 - [ ] Implement editor/InputConnection adapter, field policy and lifecycle handling.
@@ -29,16 +29,17 @@ The repository now contains the Phase 1 design source, React workbench and nativ
 
 ## Visual system and web workbench
 
-- [ ] Add shared token data under design/tokens/.
-- [ ] Add motion and reduced-motion data under design/motion/.
-- [ ] Build React + TypeScript workbench in web/.
-- [ ] Add keyboard and settings component gallery.
-- [ ] Add interactive layout prototypes and phone/tablet/foldable previews.
-- [ ] Add motion, RTL and reduced-motion previews.
+- [x] Add shared token data under design/tokens/.
+- [x] Add motion and reduced-motion data under design/motion/.
+- [x] Build React + TypeScript workbench in web/ with Tailwind CSS v4.
+- [x] Add keyboard and component-state gallery.
+- [x] Add interactive layout prototypes and phone/tablet/foldable previews.
+- [x] Add motion, RTL and reduced-motion previews, including OS reduced-motion support for Three.js.
 - [ ] Add contrast, focus, target-size and screen-reader review.
-- [ ] Generate Android resources and CSS variables from the same source.
-- [ ] Keep all preview input synthetic and isolated.
-- [ ] Add and verify dependency lockfile, lint, typecheck, unit, accessibility and production build checks.
+- [x] Generate Android resources and the Tailwind theme from the same source.
+- [x] Keep all preview input synthetic and isolated.
+- [x] Commit npm lockfile and Gradle wrapper; run typecheck, token tests, React production build and Android debug assembly in CI.
+- [ ] Add automated browser accessibility tests and a visual regression baseline.
 
 ## Language assets
 
@@ -106,4 +107,4 @@ The repository now contains the Phase 1 design source, React workbench and nativ
 
 ## Before the first implementation commit
 
-Re-read AGENTS.md and product/security contracts; verify current Android and library docs; create only directories containing real source; implement one runnable native input-method slice with tests; and update architecture/setup/roadmap to match actual code.
+Phase 1 foundations are committed. Before Phase 2, re-read AGENTS.md and product/security contracts; verify current Android input-method documentation; then implement one runnable native input-method slice with tests and update architecture/setup/roadmap to match actual code.
