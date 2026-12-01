@@ -34,6 +34,14 @@ test.describe("Keyboard workbench", () => {
     await expect(page.getByText("TABLET / AZERTY")).toBeVisible();
   });
 
+  test("renders the static keycap fallback without WebGL", async ({ page }) => {
+    await page.addInitScript(() => {
+      HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext;
+    });
+    await page.goto("/");
+    await expect(page.getByRole("img", { name: "Static monochrome keyboard keycap preview" })).toBeVisible();
+  });
+
   test("navigates through every workbench section", async ({ page }) => {
     await page.goto("/");
 
