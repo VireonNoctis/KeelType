@@ -17,6 +17,7 @@
   --color-inverse: #151715;
   --color-inverse-ink: #FFFFFF;
 
+  --radius-key-radius: 9px;
   --spacing: 4px;
   --spacing-key-height: 52px;
   --spacing-key-gap: 5px;
@@ -27,7 +28,6 @@
   --radius-medium: 12px;
   --radius-large: 18px;
   --radius-pill: 999px;
-  --radius-key-radius: 9px;
 
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
