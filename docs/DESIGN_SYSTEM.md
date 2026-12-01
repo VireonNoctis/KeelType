@@ -76,9 +76,9 @@ Rules:
 
 ## React visual workbench
 
-The workbench is an engineering tool, not a marketing microsite. The initial implementation includes a component gallery, interactive keyboard studio, layout/device previews, motion lab and token inspection. Previews use synthetic data only. Token editing, automated accessibility reports and visual regression snapshots remain future work.
+The workbench is an engineering tool, not a marketing microsite. It uses React + TypeScript with Tailwind CSS v4 as the only web styling system. Handwritten component stylesheets are not permitted; the only CSS entry is generated from the shared design token and motion sources. The initial interface includes an interactive keyboard studio, component-state gallery, responsive device previews, motion controls and token inspection. All editor text shown is synthetic and local to the preview.
 
-Three.js/WebGL/WebGPU may be explored in the workbench for isolated visual experiments only when they materially improve a prototype. Such effects must be lazy, pause while hidden, respect reduced motion and fall back to static/CSS. They are never dependencies of the IME, Android settings or per-key path.
+Three.js is used only for the isolated, lazy-loaded 3D keycap study in the React workbench. Its render loop pauses when the preview leaves the viewport or the page is hidden, obeys the workbench reduced-motion control and OS preference, and has a static unavailable fallback. Three.js is never loaded by Android, the IME, native settings or the per-key path.
 
 ## Quality gates
 
