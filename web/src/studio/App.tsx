@@ -26,6 +26,7 @@ const colors: Record<string, string> = {
   surface: "bg-surface",
   surfaceRaised: "bg-surface-raised",
   key: "bg-key",
+  keyMuted: "bg-key-muted",
   ink: "bg-ink",
   inkMuted: "bg-ink-muted",
   inkDisabled: "bg-ink-disabled",
@@ -66,7 +67,7 @@ function KeyButton({
   );
 }
 
-function KeyboardPreview({ layout, device, rtl }: { layout: Layout; device: Device; rtl: boolean }) {
+function KeyboardPreview({ layout, device, rtl, showFocus }: { layout: Layout; device: Device; rtl: boolean; showFocus: boolean }) {
   const [text, setText] = useState("");
   const [shift, setShift] = useState(false);
   const [symbols, setSymbols] = useState(false);
@@ -88,7 +89,7 @@ function KeyboardPreview({ layout, device, rtl }: { layout: Layout; device: Devi
   return (
     <section
       aria-label={`${device} keyboard preview`}
-      className={`mx-auto w-full ${deviceWidths[device]} overflow-hidden rounded-[26px] border border-line bg-surface shadow-[0_18px_48px_rgba(21,23,21,0.12)]`}
+      className={`mx-auto w-full ${deviceWidths[device]} overflow-hidden rounded-[26px] border border-line bg-surface shadow-[0_18px_48px_rgba(21,23,21,0.12)] ${showFocus ? "ring-2 ring-focus/40" : ""}`}
       dir={rtl ? "rtl" : "ltr"}
     >
       <div className="flex items-center justify-between px-5 py-3 text-[10px] text-ink-muted">
@@ -134,8 +135,15 @@ function KeyboardPreview({ layout, device, rtl }: { layout: Layout; device: Devi
         </div>
         {showCandidates && (
           <div className="mb-2 flex flex-wrap gap-2 rounded-lg bg-white/70 p-2 text-xs">
-            {["Suggestion settings", "Personal dictionary", "Language options"].map((item) => (
-              <span className="rounded border border-line px-2 py-1 text-ink-muted" key={item}>{item}</span>
+            {["there", "their", "they", "then"].map((item) => (
+              <button
+                className="rounded border border-line bg-surface px-2 py-1 text-ink-muted hover:text-ink"
+                key={item}
+                onClick={() => setText(item)}
+                type="button"
+              >
+                {item}
+              </button>
             ))}
           </div>
         )}
@@ -227,7 +235,7 @@ export default function App() {
 
   const motionRows = [
     { label: "Key acknowledgement", duration: motion.duration.keyPress, animation: "animate-key-ack" },
-    { label: "Candidate refresh", duration: motion.duration.candidateRefresh, animation: "animate-candidate-refresh" },
+    { label: "Candidate refresh", duration: motion.duration.candidate, animation: "animate-candidate-refresh" },
     { label: "Control response", duration: motion.duration.control, animation: "animate-control-response" },
     { label: "Panel transition", duration: motion.duration.panel, animation: "animate-panel-transition" },
     { label: "Screen transition", duration: motion.duration.screen, animation: "animate-screen-transition" },
@@ -310,7 +318,7 @@ export default function App() {
                     <span className="absolute bottom-3 left-4 font-mono text-[8px] tracking-[0.14em] text-ink-muted">KEY GEOMETRY / 3D STUDY</span>
                   </div>
                   <div className="rounded-medium bg-[#e9eae7] p-2 sm:p-3">
-                    <KeyboardPreview device={device} layout={layout} rtl={rtl} />
+                    <KeyboardPreview device={device} layout={layout} rtl={rtl} showFocus={showFocus} />
                   </div>
                   <div className="flex items-center justify-between gap-3 px-1 text-[10px] text-ink-muted">
                     <span>Interactive prototype · not a production IME</span>
