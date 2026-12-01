@@ -46,10 +46,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Install Android API 37
+      - name: Update Android command-line tools and install API 37
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$SDKMANAGER" --update
+          "$SDKMANAGER" --install "cmdline-tools;latest"
+          yes | "$SDKMANAGER" --licenses
+          "$SDKMANAGER" --install "platforms;android-37" "build-tools;37.0.0"
 
       - name: Download and verify Gradle 9.9.1
         run: |
