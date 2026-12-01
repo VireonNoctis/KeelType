@@ -16,5 +16,7 @@
     <dimen name="kt_radius_pill">999dp</dimen>
     <dimen name="kt_key_height">52dp</dimen>
     <dimen name="kt_key_gap">5dp</dimen>
+    <dimen name="kt_key_side_inset">8dp</dimen>
+    <dimen name="kt_key_row_gap">8dp</dimen>
     <dimen name="kt_key_radius">9dp</dimen>
 </resources>
