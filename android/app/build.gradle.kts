@@ -4,12 +4,12 @@ plugins {
 
 android {
     namespace = "dev.keeltype.app"
-    compileSdk = 37
+    compileSdk = providers.gradleProperty("keeltype.compileSdk").orNull?.toInt() ?: 37
 
     defaultConfig {
         applicationId = "dev.keeltype.app"
         minSdk = 26
-        targetSdk = 37
+        targetSdk = providers.gradleProperty("keeltype.targetSdk").orNull?.toInt() ?: 37
         versionCode = 1
         versionName = "0.1.0"
     }
