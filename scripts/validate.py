@@ -20,6 +20,7 @@ CONFIG_FILES = (
     "design/motion/motion.json",
     "web/package.json",
     "web/tsconfig.app.json",
+    "web/vite.config.ts",
 )
 REQUIRED_FILES = (
     "README.md",
@@ -61,7 +62,9 @@ REQUIRED_FILES = (
     "web/package.json",
     "web/src/main.tsx",
     "web/src/studio/App.tsx",
-    "web/src/generated/tokens.css",
+    "web/src/generated/theme.css",
+    "web/src/studio/ThreeKeyScene.tsx",
+    "scripts/tests/test_design_tokens.py",
     "android/settings.gradle.kts",
     "android/app/build.gradle.kts",
     "android/app/src/main/AndroidManifest.xml",
@@ -197,6 +200,27 @@ def validate_android_resources() -> list[str]:
     return errors
 
 
+
+def validate_web_style_contract() -> list[str]:
+    errors: list[str] = []
+    source_root = ROOT / "web/src"
+    allowed = {"web/src/generated/theme.css"}
+    for path in source_root.rglob("*.css"):
+        relative = path.relative_to(ROOT).as_posix()
+        if relative not in allowed:
+            errors.append(f"{relative}: hand-written CSS is not permitted; use Tailwind utilities")
+    theme = ROOT / "web/src/generated/theme.css"
+    if theme.is_file():
+        theme_content = theme.read_text(encoding="utf-8")
+        if not theme_content.startswith('@import "tailwindcss";'):
+            errors.append("web/src/generated/theme.css: must import Tailwind CSS")
+        if "@theme static" not in theme_content:
+            errors.append("web/src/generated/theme.css: generated theme block is required")
+    config_path = ROOT / "web/vite.config.ts"
+    if config_path.is_file() and "tailwindcss()" not in config_path.read_text(encoding="utf-8"):
+        errors.append("web/vite.config.ts: Tailwind Vite plugin is not configured")
+    return errors
+
 def validate_action_pins() -> list[str]:
     errors: list[str] = []
     workflow_root = ROOT / WORKFLOW_DIR
@@ -284,6 +308,9 @@ def main() -> int:
     errors.extend(validate_json_files())
     errors.extend(validate_required_files())
     errors.extend(validate_product_contract())
+    errors.extend(validate_design_generation())
+    errors.extend(validate_android_resources())
+    errors.extend(validate_web_style_contract())
     errors.extend(validate_action_pins())
     errors.extend(validate_svg_accessibility())
 
