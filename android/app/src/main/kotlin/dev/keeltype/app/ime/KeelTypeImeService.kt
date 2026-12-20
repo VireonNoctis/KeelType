@@ -1,8 +1,8 @@
 package dev.keeltype.app.ime
 
+import android.icu.text.BreakIterator
 import android.inputmethodservice.InputMethodService
 import android.os.SystemClock
-import android.icu.text.BreakIterator
 import android.text.InputType
 import android.view.InputDevice
 import android.view.KeyCharacterMap
@@ -101,7 +101,7 @@ class KeelTypeImeService : InputMethodService() {
             '_' -> KeyEvent.KEYCODE_MINUS to true
             '=' -> KeyEvent.KEYCODE_EQUALS to false
             '+' -> KeyEvent.KEYCODE_EQUALS to true
-            ''' -> KeyEvent.KEYCODE_APOSTROPHE to false
+            '\'' -> KeyEvent.KEYCODE_APOSTROPHE to false
             '"' -> KeyEvent.KEYCODE_APOSTROPHE to true
             '[' -> KeyEvent.KEYCODE_LEFT_BRACKET to false
             '{' -> KeyEvent.KEYCODE_LEFT_BRACKET to true
@@ -109,71 +109,12 @@ class KeelTypeImeService : InputMethodService() {
             '}' -> KeyEvent.KEYCODE_RIGHT_BRACKET to true
             '\\' -> KeyEvent.KEYCODE_BACKSLASH to false
             '|' -> KeyEvent.KEYCODE_BACKSLASH to true
-            '`' -> KeyEvent.KEYCODE_GRAVE to false
+            '\u0060' -> KeyEvent.KEYCODE_GRAVE to false
             '~' -> KeyEvent.KEYCODE_GRAVE to true
             '!' -> KeyEvent.KEYCODE_1 to true
             '@' -> KeyEvent.KEYCODE_2 to true
             '#' -> KeyEvent.KEYCODE_3 to true
-            '
-        if (!inputActive) return
-        val connection = currentInputConnection ?: return
-
-        if (!fieldPolicy.allowsEditorContext) {
-            sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)
-            return
-        }
-
-        val selected = connection.getSelectedText(0)
-        if (!selected.isNullOrEmpty()) {
-            connection.commitText("", 1)
-            return
-        }
-
-        val beforeCursor = connection.getTextBeforeCursor(64, 0)?.toString()
-        if (beforeCursor.isNullOrEmpty()) {
-            sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)
-            return
-        }
-
-        val boundaries = BreakIterator.getCharacterInstance(Locale.getDefault())
-        boundaries.setText(beforeCursor)
-        val previousBoundary = boundaries.preceding(beforeCursor.length)
-        if (previousBoundary == BreakIterator.DONE) {
-            sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)
-            return
-        }
-
-        val deleteLength = beforeCursor.length - previousBoundary
-        if (deleteLength > 0) {
-            connection.deleteSurroundingText(deleteLength, 0)
-        } else {
-            sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL)
-        }
-    }
-
-    private fun performEnter() {
-        if (!inputActive) return
-        val connection = currentInputConnection ?: return
-        val editor = currentInputEditorInfo
-        val options = editor?.imeOptions ?: EditorInfo.IME_ACTION_NONE
-        val action = options and EditorInfo.IME_MASK_ACTION
-        val suppressAction = options and EditorInfo.IME_FLAG_NO_ENTER_ACTION != 0
-
-        if (!suppressAction &&
-            action != EditorInfo.IME_ACTION_NONE &&
-            action != EditorInfo.IME_ACTION_UNSPECIFIED
-        ) {
-            if (!connection.performEditorAction(action)) {
-                sendDownUpKeyEvents(KeyEvent.KEYCODE_ENTER)
-            }
-        } else if (editor?.inputType == InputType.TYPE_NULL) {
-            sendDownUpKeyEvents(KeyEvent.KEYCODE_ENTER)
-        } else {
-            connection.commitText("\n", 1)
-        }
-    }
-}
- -> KeyEvent.KEYCODE_4 to true
+            '$' -> KeyEvent.KEYCODE_4 to true
             '%' -> KeyEvent.KEYCODE_5 to true
             '^' -> KeyEvent.KEYCODE_6 to true
             '&' -> KeyEvent.KEYCODE_7 to true
