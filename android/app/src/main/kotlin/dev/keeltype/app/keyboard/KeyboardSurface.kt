@@ -225,7 +225,7 @@ internal class KeyboardSurface(
 
     private fun renderLetters() {
         if (preferences.numberRow) {
-            addRow("1234567890".map { character(it) })
+            addRow("1234567890".map { character(it.toString()) })
         }
         val rows = when (preferences.layout) {
             "QWERTZ" -> listOf("qwertzuiop", "asdfghjkl", "yxcvbnm")
