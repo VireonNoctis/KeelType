@@ -53,7 +53,7 @@ class MainActivity : Activity() {
         section(content, "STATUS", "Android keyboard state", "Status is read from Android each time this screen resumes.")
         keyboardStatus = label("Checking keyboard status…", 14, R.color.kt_ink, true).apply {
             setPadding(0, 0, 0, 18.dp())
-            liveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE)
         }
         content.addView(keyboardStatus)
 
