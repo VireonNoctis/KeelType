@@ -11,7 +11,7 @@ KeelType is **free for everyone**. There are no subscriptions, paid tiers, premi
   <figcaption>Separate runtimes. One local-first product. The relay never receives plaintext typing data.</figcaption>
 </figure>
 
-> **Project status:** Phase 0 documentation and Phase 1 workbench are complete. The Phase 2 native IME slice now builds and passes repository CI, including field-policy tests and debug APK assembly on API 36. Physical-device validation is still pending; prediction, personal storage, sync and the companion remain in development.
+> **Project status:** Phase 0 documentation is complete. Phase 1 workbench is delivered. The Phase 2 native IME slice now builds and passes repository CI, including field-policy tests and debug APK assembly on API 36. Physical-device validation is still pending; prediction, personal storage, sync and the companion remain in development.
 
 ## Product commitments
 
