@@ -108,9 +108,9 @@ internal object PersonalDataCodec {
             val codePoint = word.codePointAt(offset)
             val type = Character.getType(codePoint)
             val isLetter = Character.isLetter(codePoint)
-            val isMark = type == Character.NON_SPACING_MARK ||
-                type == Character.COMBINING_SPACING_MARK ||
-                type == Character.ENCLOSING_MARK
+            val isMark = type == Character.NON_SPACING_MARK.toInt() ||
+                type == Character.COMBINING_SPACING_MARK.toInt() ||
+                type == Character.ENCLOSING_MARK.toInt()
             val isJoiner = (codePoint == '\''.code || codePoint == '-'.code) && previousWasLetter
             require(isLetter || isMark || isJoiner) { "Invalid personal dictionary word" }
             previousWasLetter = isLetter || isMark

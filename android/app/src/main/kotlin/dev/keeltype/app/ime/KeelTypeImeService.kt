@@ -87,7 +87,7 @@ class KeelTypeImeService : InputMethodService() {
                 fieldPolicy,
                 currentInputEditorInfo,
                 activePreferences(),
-                voiceAvailable = onDeviceVoiceAvailable(),
+                voiceInputAvailable = onDeviceVoiceAvailable(),
             )
         }
     }
@@ -175,7 +175,7 @@ class KeelTypeImeService : InputMethodService() {
             fieldPolicy,
             editorInfo,
             activePreferences(),
-            voiceAvailable = onDeviceVoiceAvailable() && fieldPolicy.allowsVoiceInput,
+            voiceInputAvailable = onDeviceVoiceAvailable() && fieldPolicy.allowsVoiceInput,
         )
     }
 

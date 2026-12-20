@@ -225,7 +225,7 @@ internal class KeyboardSurface(
 
     private fun renderLetters() {
         if (preferences.numberRow) {
-            addRow("1234567890".map(::character))
+            addRow("1234567890".map { character(it) })
         }
         val rows = when (preferences.layout) {
             "QWERTZ" -> listOf("qwertzuiop", "asdfghjkl", "yxcvbnm")
@@ -271,9 +271,9 @@ internal class KeyboardSurface(
     }
 
     private fun renderNumeric() {
-        addRow(listOf("1", "2", "3").map(::character))
-        addRow(listOf("4", "5", "6").map(::character))
-        addRow(listOf("7", "8", "9").map(::character))
+        addRow(listOf("1", "2", "3").map { character(it) })
+        addRow(listOf("4", "5", "6").map { character(it) })
+        addRow(listOf("7", "8", "9").map { character(it) })
 
         val bottom = mutableListOf<KeySpec>()
         if (inputType and InputType.TYPE_NUMBER_FLAG_SIGNED != 0) bottom += character("-")
@@ -289,10 +289,10 @@ internal class KeyboardSurface(
     }
 
     private fun renderPhone() {
-        addRow(listOf("1", "2", "3").map(::character))
-        addRow(listOf("4", "5", "6").map(::character))
-        addRow(listOf("7", "8", "9").map(::character))
-        addRow(listOf("+", "0", "*", "#").map(::character) + KeySpec(
+        addRow(listOf("1", "2", "3").map { character(it) })
+        addRow(listOf("4", "5", "6").map { character(it) })
+        addRow(listOf("7", "8", "9").map { character(it) })
+        addRow(listOf("+", "0", "*", "#").map { character(it) } + KeySpec(
             "⌫", "Backspace", Action.BACKSPACE, weight = 1.25f, muted = true,
         ))
         addRow(listOf(KeySpec(
@@ -312,7 +312,7 @@ internal class KeyboardSurface(
 
         val search = EditText(context).apply {
             hint = "Search emoji"
-            singleLine = true
+            maxLines = 1
             textSize = 14f
             imeOptions = EditorInfo.IME_ACTION_SEARCH
             inputType = InputType.TYPE_CLASS_TEXT
