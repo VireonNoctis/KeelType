@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "locale": "en-US",
+  "engineVersion": 1,
+  "format": "word<TAB>rank",
+  "asset": "language/en-US.tsv",
+  "entryCount": 623,
+  "rankMeaning": "Curated ordering for baseline candidate ranking; not a measured frequency corpus.",
+  "provenance": "KeelType-maintained starter lexicon. No external word-frequency dataset is included.",
+  "license": "Review required before redistribution as a standalone language pack."
+}
