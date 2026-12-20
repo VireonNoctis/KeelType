@@ -1,8 +1,8 @@
 # Product specification
 
 - Product: KeelType
-- Status: Accepted product direction; implementation not started
-- Last reviewed: 2026-12-01
+- Status: Accepted product direction; initial native direct-input slice implemented, full product in development
+- Last reviewed: 2026-12-20
 
 ## 1. Vision
 

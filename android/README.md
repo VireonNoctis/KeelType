@@ -1,6 +1,6 @@
 # Android application
 
-Native Kotlin application shell. Phase 1 provides the settings foundation and generated design resources. The InputMethodService, editor adapter and actual keyboard preferences are Phase 2 work.
+Native Kotlin application with the first Phase 2 direct-input IME slice. It registers a system input method, provides tap-based QWERTY/symbol and editor-aware layouts, and exposes Android-owned enable/select actions in the launcher activity. Prediction, personalisation, encrypted user storage, optional input modes and sync are not implemented.
 
 ## Toolchain
 
@@ -16,7 +16,9 @@ The current CI build uses API 36 as its available stable SDK baseline and passes
 
 From the repository root:
 
-- ./android/gradlew -p android :app:assembleDebug
-- ./android/gradlew -p android :app:assembleDebug -Pkeeltype.compileSdk=36 -Pkeeltype.targetSdk=36
+- ./android/gradlew -p android :app:testDebugUnitTest :app:assembleDebug
+- ./android/gradlew -p android :app:testDebugUnitTest :app:assembleDebug -Pkeeltype.compileSdk=36 -Pkeeltype.targetSdk=36
+
+The API 36 override matches the current CI baseline. A passing build is not evidence of physical-device compatibility; test enable/select, editor actions, Unicode deletion and password-field behaviour on devices before release.
 
 The application ID and namespace are dev.keeltype.app.

@@ -1,6 +1,6 @@
 # Project setup and implementation checklist
 
-The repository now contains the Phase 1 design source, React workbench and native Android settings shell. The destination tree is in [Project map](PROJECT_MAP.md). Continue adding only source-backed folders; do not create empty architecture shells.
+The repository contains the Phase 1 design system and workbench plus the first Phase 2 native direct-input IME slice. CI and physical-device verification are still pending. The destination tree is in [Project map](PROJECT_MAP.md). Continue adding only source-backed folders; do not create empty architecture shells.
 
 ## Product baseline
 
@@ -19,13 +19,15 @@ The repository now contains the Phase 1 design source, React workbench and nativ
 - [x] Select Android Gradle Plugin 9.5.0, Gradle 9.9.1, built-in Kotlin and JDK 17; API 37 remains the app default and API 36 is the verified CI build baseline.
 - [x] Create one application module and application ID/namespace (dev.keeltype.app).
 - [x] Configure minSdk 26 and targetSdk 37 (API 36 is the current verified CI compile baseline).
-- [ ] Register InputMethodService and native settings/onboarding activity.
-- [ ] Implement system settings handoff for enabling the IME.
-- [ ] Implement system input-method picker and verify active method on return.
-- [ ] Implement editor/InputConnection adapter, field policy and lifecycle handling.
-- [ ] Build native QWERTY, symbols, shift, backspace, space and action keys.
-- [ ] Add JVM, instrumented and IME tests.
-- [ ] Add baseline size reporting and real build commands to docs.
+- [x] Register the native InputMethodService with the required binding permission and XML metadata.
+- [x] Implement the Android keyboard-settings handoff, system picker and enabled/selected-state checks.
+- [x] Implement lifecycle-scoped editor input and direct InputConnection commits, with raw-key fallback for TYPE_NULL.
+- [x] Add conservative editor field policy and no-personalised-learning handling.
+- [x] Build native QWERTY/symbol, shift, backspace, space, numeric/phone and editor-action keys.
+- [x] Add JVM field-policy tests; CI execution is pending on this change.
+- [ ] Run Android unit tests and debug assembly in CI.
+- [ ] Smoke-test install, enable, selection and editor input on physical devices.
+- [ ] Add measured APK/AAB size reporting from release artefacts.
 
 ## Visual system and web workbench
 
@@ -104,6 +106,6 @@ The repository now contains the Phase 1 design source, React workbench and nativ
 - [ ] Test RTL, TalkBack, Switch Access, font scaling and reduced motion.
 - [ ] Report actual APK/AAB, pack size, latency, memory and battery.
 
-## Before Phase 2
+## Before completing Phase 2
 
-Phase 1 foundations are committed. Re-read AGENTS.md and product/security contracts; verify current Android input-method documentation; then implement one runnable native input-method slice with tests and update architecture/setup/roadmap to match actual code.
+The first native direct-input slice is now in source. Verify the Android unit-test and debug-build jobs, install it on API 26 and a current device, exercise enable/select/typing and sensitive-field behaviour, then record physical accessibility and performance evidence. Do not begin personal-data persistence until the encrypted-storage implementation has been selected and reviewed.

@@ -78,9 +78,9 @@ jobs:
         run: |
           "$RUNNER_TEMP/gradle-9.9.1/bin/gradle" -p android wrapper --gradle-version 9.9.1 --distribution-type bin --gradle-distribution-sha256-sum d8a18a7a841dd5df825d35a685fad6f2d7f12ac0c280e57b67c27b4a520ba228
 
-      - name: Assemble Android debug application
+      - name: Run Android unit tests and assemble debug application
         run: |
-          "$RUNNER_TEMP/gradle-9.9.1/bin/gradle" -p android :app:assembleDebug --no-daemon -Pkeeltype.compileSdk=36 -Pkeeltype.targetSdk=36
+          "$RUNNER_TEMP/gradle-9.9.1/bin/gradle" -p android :app:testDebugUnitTest :app:assembleDebug --no-daemon -Pkeeltype.compileSdk=36 -Pkeeltype.targetSdk=36
 
       - name: Upload generated lock and wrapper files
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

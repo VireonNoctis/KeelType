@@ -8,7 +8,7 @@ This is the canonical map for future KeelType files. It is a target, not a reque
 
 ## Current repository state
 
-The repository contains the documentation baseline, shared token/motion source, Python design generator, Tailwind-only React + TypeScript workbench, isolated Three.js preview and native Android application/settings shell. The IME service, language engine, authenticated companion, Kotlin relay and language-pack runtime are later phases.
+The repository contains the documentation baseline, shared token/motion source, Python design generator, Tailwind-only React + TypeScript workbench, isolated Three.js preview and native Android application. The Android tree now also contains a registered native IME service, editor field policy and keyboard surface for direct tap input. Language intelligence, encrypted personal storage, relay and companion remain later phases.
 
 ## Target root
 

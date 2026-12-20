@@ -1,7 +1,7 @@
 # Roadmap
 
-- Status: Phase 0 documentation baseline complete; Phase 1 implementation delivered, final CI and repository commit verification in progress
-- Last reviewed: 2026-12-01
+- Status: Phase 0 documentation baseline complete; Phase 1 delivered; initial Phase 2 native IME slice implemented, CI and device verification pending
+- Last reviewed: 2026-12-20
 
 A phase is complete only when its source, tests, build evidence and documentation agree. Planned, implemented, built, device-tested and released are separate states.
 
@@ -44,9 +44,21 @@ The Kotlin relay is intentionally not created in Phase 1. Its protocol, identity
 
 ## Phase 2 — Native IME and setup
 
-Register InputMethodService; implement lifecycle-safe editor adapter; hand off to Android settings to enable the keyboard and to the system picker to select it; verify actual OS state on return; build native QWERTY, symbols, shift, backspace, space and editor actions; test text, email, number and password fields on API 26 and the current supported target.
+**Initial direct-input slice implemented in source; CI and physical-device verification pending.**
 
-**Gate:** user can install, enable, select and type; sensitive fields fail closed.
+- [x] Register a native InputMethodService with the platform binding permission and method metadata.
+- [x] Add system keyboard-settings handoff and verify enabled/selected state from Android.
+- [x] Add the system input-method picker without attempting to change protected system settings.
+- [x] Implement editor-aware native tap input through the active InputConnection, including raw-key fallback for editors that declare TYPE_NULL.
+- [x] Implement QWERTY and symbols, shift, space, backspace and editor actions.
+- [x] Add number, date/time and phone layouts plus email and URI key variants.
+- [x] Classify password and unknown fields conservatively; avoid surrounding-text reads in those fields.
+- [x] Add JVM field-policy tests for password variants, the no-personalised-learning flag and specialised/unknown editor types.
+- [ ] Pass the repository CI contract, Android unit-test and debug-assembly jobs on the implementation commit.
+- [ ] Smoke-test enable, selection and typing on API 26 and a current Android device, including text, email, numeric and password editors.
+- [ ] Verify TalkBack labels, display scaling, key touch targets and lifecycle changes on physical devices.
+
+**Gate:** Phase 2 is not complete until CI and physical-device checks pass and sensitive-field behaviour is confirmed on-device. This first slice is tap-only: language intelligence, personal storage and optional input modes remain later work.
 
 ## Phase 3 — Core text and language
 

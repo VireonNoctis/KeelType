@@ -1,10 +1,16 @@
 # Feature catalogue
 
-- Status: comprehensive target capability contract; implementation not started
+- Status: comprehensive target capability contract; initial Phase 2 input slice implemented
 - Scope: full Android keyboard and companion capability surface
-- Last reviewed: 2026-12-01
+- Last reviewed: 2026-12-20
 
-This is the canonical feature inventory. A feature listed here is planned—not implemented—until source, tests and release evidence exist.
+This is the canonical feature inventory. The implementation snapshot below records the current native slice; all other capabilities remain planned until source, tests and release evidence exist.
+
+## Implementation snapshot
+
+**Implemented in source:** registered native InputMethodService; QWERTY and symbol entry; shift, space, backspace and editor actions; number, date/time and phone layouts; email and URI key variants; password/unknown-field isolation; Android settings handoff and active-keyboard status; field-policy JVM tests.
+
+**Not implemented or released:** prediction, suggestions, autocorrect, dictionaries, personalisation, encrypted local storage, clipboard history, swipe typing, voice, handwriting, media, pairing, sync and the web companion. The initial IME stores no typed content and has no network permission. Automated build/test and physical-device results must be recorded before this slice is considered verified.
 
 ## Availability classes
 

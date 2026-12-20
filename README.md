@@ -11,7 +11,7 @@ KeelType is **free for everyone**. There are no subscriptions, paid tiers, premi
   <figcaption>Separate runtimes. One local-first product. The relay never receives plaintext typing data.</figcaption>
 </figure>
 
-> **Project status:** Phase 0 documentation is complete. Phase 1 includes the Tailwind-only React workbench, lazy Three.js keycap preview, shared design-token generator, buildable Android app shell and CI build gates. The keyboard IME, language engine, authenticated companion and relay remain future phases.
+> **Project status:** Phase 0 documentation is complete. Phase 1 provides the React workbench and native app shell. The first Phase 2 Android slice now registers a native IME with direct tap input, field-aware layouts and Android-owned enable/select flows. CI and physical-device verification are pending; prediction, personal storage, sync and the companion remain in development.
 
 ## Product commitments
 

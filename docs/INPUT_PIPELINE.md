@@ -1,13 +1,22 @@
 # Input pipeline and session lifecycle
 
-- Status: target behaviour
-- Last reviewed: 2026-12-01
+- Status: target behaviour with an initial native direct-input implementation
+- Last reviewed: 2026-12-20
 
 ## Overview
 
 ![KeelType typing lifecycle](../assets/keeltype-input-lifecycle.svg)
 
 KeelType must distinguish the editor's declared purpose before enabling suggestions, learning, history or auxiliary input. Every text-changing operation belongs to the active IME session and current InputConnection.
+
+## Implemented Phase 2 slice
+
+The Android app now registers KeelTypeImeService as a platform input method. It classifies each incoming EditorInfo, renders a native keyboard surface and sends tap input to the current editor connection. The current surface includes QWERTY and symbols, shift, space, backspace, editor actions and specialised numeric, phone, email and URI key layouts.
+
+This is direct tap input only. Candidate generation, autocorrect, dictionaries, personalisation, clipboard, gestures and optional input modes are not active. The current build does not save or transmit typed text and has no network permission.
+
+The field policy only permits transient surrounding-text access for known ordinary text fields without the no-personalised-learning flag. That access is currently used only to calculate grapheme-safe backspace. Passwords, unknown editors and specialised fields use the platform delete-key path and never request surrounding text. The personalisation permission in the policy is a future gate; no learning or personal-data persistence is implemented.
+
 
 ## 1. Android IME lifecycle
 

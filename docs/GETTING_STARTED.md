@@ -1,14 +1,23 @@
 # Getting started
 
-- Status: target user-onboarding specification; implementation not started
+- Status: full onboarding remains a target specification; basic Android IME enable/select flow is implemented
 - Audience: Android phone, tablet and foldable users
-- Last reviewed: 2026-12-01
+- Last reviewed: 2026-12-20
 
 This guide defines the first launch from installation to selecting KeelType as the active Android keyboard. Android owns the system screens and warning dialogs. Their labels and navigation differ by OS version and manufacturer.
 
 ## The setup path
 
 ![KeelType first-run setup](../assets/keeltype-onboarding.svg)
+
+## Current build
+
+The current native build provides a direct-input keyboard slice, not the complete onboarding journey described below. Open KeelType, select **Open keyboard settings**, enable KeelType in Android's list, return to the app, then select **Choose active keyboard** and choose KeelType in the system picker. The status on the KeelType screen is refreshed from Android's enabled-input-method list and current default input method.
+
+Once active, open a text field in another app to use QWERTY, symbols, shift, space, backspace and editor actions. Numeric, phone, email and URL fields receive specialised key layouts. There is no prediction, autocorrect, personalisation or typing history in this build. Password and unknown fields do not expose surrounding editor text.
+
+The remaining steps below describe the intended full setup and acceptance flow; they are not all implemented yet.
+
 
 The goal is to get the user typing before introducing optional tools. Basic typing must not require an account, network access, payment, microphone, camera, contacts or location permissions.
 

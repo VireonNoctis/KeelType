@@ -57,6 +57,12 @@ REQUIRED_FILES = (
     "design/motion/motion.json",
     "web/tsconfig.app.json",
     "android/app/src/main/kotlin/dev/keeltype/app/MainActivity.kt",
+    "android/app/src/main/kotlin/dev/keeltype/app/ime/KeelTypeImeService.kt",
+    "android/app/src/main/kotlin/dev/keeltype/app/input/FieldPolicy.kt",
+    "android/app/src/main/kotlin/dev/keeltype/app/keyboard/KeyboardSurface.kt",
+    "android/app/src/test/kotlin/dev/keeltype/app/input/FieldPolicyTest.kt",
+    "android/app/src/main/res/xml/method.xml",
+    "android/app/src/main/res/values/strings.xml",
     "android/app/src/main/res/values/styles.xml",
     "android/app/src/main/res/drawable/kt_settings_card.xml",
     "scripts/generate_design.py",
@@ -207,6 +213,68 @@ def validate_android_resources() -> list[str]:
 
 
 
+
+def validate_ime_registration() -> list[str]:
+    errors: list[str] = []
+    manifest_path = ROOT / "android/app/src/main/AndroidManifest.xml"
+    android_attr = "{http://schemas.android.com/apk/res/android}"
+    try:
+        manifest = ET.parse(manifest_path).getroot()
+    except (OSError, ET.ParseError) as exc:
+        return [f"android/app/src/main/AndroidManifest.xml: invalid manifest ({exc})"]
+
+    if any(
+        permission.attrib.get(android_attr + "name") == "android.permission.INTERNET"
+        for permission in manifest.findall("uses-permission")
+    ):
+        errors.append("Android IME must not request INTERNET for the direct-input phase")
+
+    application = manifest.find("application")
+    if application is None:
+        return errors + ["Android manifest is missing application"]
+
+    service = next(
+        (
+            item for item in application.findall("service")
+            if item.attrib.get(android_attr + "name") == ".ime.KeelTypeImeService"
+        ),
+        None,
+    )
+    if service is None:
+        return errors + ["Android manifest is missing KeelTypeImeService"]
+
+    if service.attrib.get(android_attr + "permission") != "android.permission.BIND_INPUT_METHOD":
+        errors.append("KeelTypeImeService must require BIND_INPUT_METHOD")
+    if service.attrib.get(android_attr + "exported") != "true":
+        errors.append("KeelTypeImeService must be exported for Android system binding")
+
+    actions = {
+        action.attrib.get(android_attr + "name")
+        for action in service.findall("./intent-filter/action")
+    }
+    if "android.view.InputMethod" not in actions:
+        errors.append("KeelTypeImeService must register android.view.InputMethod")
+
+    metadata = next(
+        (
+            item for item in service.findall("meta-data")
+            if item.attrib.get(android_attr + "name") == "android.view.im"
+        ),
+        None,
+    )
+    if metadata is None or metadata.attrib.get(android_attr + "resource") != "@xml/method":
+        errors.append("KeelTypeImeService must reference @xml/method metadata")
+
+    try:
+        method = ET.parse(ROOT / "android/app/src/main/res/xml/method.xml").getroot()
+        if local_name(method.tag) != "input-method":
+            errors.append("android/app/src/main/res/xml/method.xml must define <input-method>")
+    except (OSError, ET.ParseError) as exc:
+        errors.append(f"android/app/src/main/res/xml/method.xml: invalid input-method XML ({exc})")
+
+    return errors
+
+
 def validate_web_style_contract() -> list[str]:
     errors: list[str] = []
     source_root = ROOT / "web/src"
@@ -316,6 +384,7 @@ def main() -> int:
     errors.extend(validate_product_contract())
     errors.extend(validate_design_generation())
     errors.extend(validate_android_resources())
+    errors.extend(validate_ime_registration())
     errors.extend(validate_web_style_contract())
     errors.extend(validate_action_pins())
     errors.extend(validate_svg_accessibility())
