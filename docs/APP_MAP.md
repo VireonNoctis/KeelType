@@ -1,7 +1,7 @@
 # App map
 
-- Status: target application information architecture; implementation not started
-- Last reviewed: 2026-12-01
+- Status: full application information architecture remains a target; native launcher setup and initial IME surface are implemented
+- Last reviewed: 2026-12-20
 
 ## Product surfaces
 
@@ -12,6 +12,12 @@
 | Visual design workbench | React + TypeScript | Design tokens, component previews, interactive keyboard prototypes, device previews and motion review |
 | Web companion | React + TypeScript | Public docs, optional pairing, device management, sync status and recovery |
 | Sync relay | Kotlin server | Ciphertext-only envelope storage and delivery |
+
+## Current build
+
+The Android launcher currently provides two system-owned setup actions: open keyboard settings to enable KeelType, then show Android's input-method picker to select it. Enabled and active state are read back from Android when the app resumes.
+
+The live keyboard currently supports direct tap typing through QWERTY and symbols, shift, space, backspace and editor actions. Numeric, date/time, phone, email and URI fields receive specialised layouts. Candidate suggestions, prediction, media panels, clipboard, personalisation and the other settings surfaces below are not implemented yet.
 
 Only the native IME participates in Android's InputConnection. Web applications are separate runtimes.
 

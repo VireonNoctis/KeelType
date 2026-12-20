@@ -1,7 +1,7 @@
 # Architecture
 
-- Status: Phase 1 design/workbench and Android shell implemented; IME and sync implementation pending
-- Last reviewed: 2026-12-01
+- Status: Phase 1 design/workbench and initial Phase 2 native direct-input IME implemented; language engine, encrypted storage and sync remain pending
+- Last reviewed: 2026-12-20
 
 ## System overview
 
@@ -51,17 +51,30 @@ Three.js is lazy-loaded only for the isolated keycap study. Its render loop paus
 
 The workbench uses synthetic preview text only. It cannot attach to Android InputConnection, read the device clipboard, receive messages or decrypt personal records. Shared token data is consumed by Tailwind and transformed to native Android resources at build time through scripts/generate_design.py; CI checks generated output for drift.
 
+## Current native implementation
+
+The launcher activity exposes Android's input-method settings page and system keyboard picker. It queries Android's enabled input-method list and selected default input method rather than assuming that a settings handoff succeeded.
+
+The native service is registered with the system input-method binding permission and method metadata. It owns the keyboard view and active editor session, classifies EditorInfo, and sends direct tap input through the current InputConnection. The keyboard currently implements QWERTY and symbol layers, shift, space, backspace, editor actions and specialised numeric, date/time, phone, email and URI layouts. TYPE_NULL editors receive supported raw key events.
+
+The field policy only permits transient surrounding-text access in known ordinary text fields without the no-personalised-learning flag; the current use is grapheme-aware backspace. Password, unknown and specialised fields do not expose surrounding editor text. No prediction, learning, clipboard history or personal-data persistence is active. The IME declares no network permission and does not transmit or retain typed content.
+
+Repository CI has passed the repository validator, design-token tests, web browser/accessibility tests, React production build, Android API 36 compilation, field-policy JVM tests and debug APK assembly. Physical-device, OEM, API 26 and accessibility verification remains outstanding.
+
+
 The production Android keyboard, onboarding and settings remain native Kotlin. No React Native, WebView, browser engine or remote page is part of the IME process.
 
 ## Input/data flow
 
-1. Android starts the IME and provides EditorInfo.
-2. KeelType classifies the field and chooses a safe keyboard mode.
-3. Native handling turns key, swipe, voice or handwriting events into explicit input actions.
-4. The local language engine receives only context approved by field policy.
-5. Text is composed/committed through InputConnection.
-6. Minimal eligible personalisation signals are written to encrypted local storage; raw sentence history is not persisted.
-7. Optional sync selects supported personal records, encrypts them on-device and sends opaque envelopes.
+The first three steps below describe the current direct-input slice; later stages remain target architecture:
+
+1. **Implemented:** Android starts the IME and provides EditorInfo.
+2. **Implemented:** KeelType classifies the field and chooses a safe keyboard layout.
+3. **Implemented for tap input:** native key handling creates direct input actions. Swipe, voice and handwriting are not active.
+4. **Future:** the local language engine receives only context approved by field policy.
+5. **Implemented for direct input:** characters and editor actions are sent through the active InputConnection; composition/candidate handling remains future work.
+6. **Future:** eligible personalisation signals are encrypted before persistence. No personalisation or typed-content storage is active.
+7. **Future:** optional sync encrypts supported records on-device and sends opaque envelopes.
 
 ## Sync boundary
 

@@ -1,6 +1,6 @@
 # Project setup and implementation checklist
 
-The repository contains the Phase 1 design system and workbench plus the first Phase 2 native direct-input IME slice. CI and physical-device verification are still pending. The destination tree is in [Project map](PROJECT_MAP.md). Continue adding only source-backed folders; do not create empty architecture shells.
+The repository contains the Phase 1 design system and workbench plus the first Phase 2 native direct-input IME slice. Repository CI, including Android JVM tests and debug APK assembly on API 36, has passed; physical-device verification remains pending. The destination tree is in [Project map](PROJECT_MAP.md). Continue adding only source-backed folders; do not create empty architecture shells.
 
 ## Product baseline
 
@@ -24,8 +24,8 @@ The repository contains the Phase 1 design system and workbench plus the first P
 - [x] Implement lifecycle-scoped editor input and direct InputConnection commits, with raw-key fallback for TYPE_NULL.
 - [x] Add conservative editor field policy and no-personalised-learning handling.
 - [x] Build native QWERTY/symbol, shift, backspace, space, numeric/phone and editor-action keys.
-- [x] Add JVM field-policy tests; CI execution is pending on this change.
-- [ ] Run Android unit tests and debug assembly in CI.
+- [x] Add JVM field-policy tests and pass them in CI.
+- [x] Pass Android unit tests and debug assembly in CI on API 36.
 - [ ] Smoke-test install, enable, selection and editor input on physical devices.
 - [ ] Add measured APK/AAB size reporting from release artefacts.
 

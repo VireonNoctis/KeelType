@@ -10,7 +10,7 @@ Native Kotlin application with the first Phase 2 direct-input IME slice. It regi
 - Minimum SDK 26
 - Compile/target SDK defaults: 37
 
-The current CI build uses API 36 as its available stable SDK baseline and passes -Pkeeltype.compileSdk=36 -Pkeeltype.targetSdk=36. That does not change the app's API 37 defaults. API 37 build verification remains open until the runner exposes the stable platform package.
+The current CI build passed on API 36 with -Pkeeltype.compileSdk=36 -Pkeeltype.targetSdk=36, including unit tests and debug APK assembly. That does not change the app's API 37 defaults. API 37 build verification remains open until the runner exposes the stable platform package.
 
 ## Commands
 

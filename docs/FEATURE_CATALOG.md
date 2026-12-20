@@ -10,7 +10,7 @@ This is the canonical feature inventory. The implementation snapshot below recor
 
 **Implemented in source:** registered native InputMethodService; QWERTY and symbol entry; shift, space, backspace and editor actions; number, date/time and phone layouts; email and URI key variants; password/unknown-field isolation; Android settings handoff and active-keyboard status; field-policy JVM tests.
 
-**Not implemented or released:** prediction, suggestions, autocorrect, dictionaries, personalisation, encrypted local storage, clipboard history, swipe typing, voice, handwriting, media, pairing, sync and the web companion. The initial IME stores no typed content and has no network permission. Automated build/test and physical-device results must be recorded before this slice is considered verified.
+**Not implemented or released:** prediction, suggestions, autocorrect, dictionaries, personalisation, encrypted local storage, clipboard history, swipe typing, voice, handwriting, media, pairing, sync and the web companion. The initial IME stores no typed content and has no network permission. Repository CI has passed, including Android compilation, JVM field-policy tests and debug APK assembly on API 36; physical-device and OEM results remain pending.
 
 ## Availability classes
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-- Status: Phase 0 documentation baseline complete; Phase 1 delivered; initial Phase 2 native IME slice implemented, CI and device verification pending
+- Status: Phase 0 documentation baseline complete; Phase 1 delivered; initial Phase 2 native IME slice implemented and CI-verified, physical-device verification pending
 - Last reviewed: 2026-12-20
 
 A phase is complete only when its source, tests, build evidence and documentation agree. Planned, implemented, built, device-tested and released are separate states.
@@ -54,11 +54,11 @@ The Kotlin relay is intentionally not created in Phase 1. Its protocol, identity
 - [x] Add number, date/time and phone layouts plus email and URI key variants.
 - [x] Classify password and unknown fields conservatively; avoid surrounding-text reads in those fields.
 - [x] Add JVM field-policy tests for password variants, the no-personalised-learning flag and specialised/unknown editor types.
-- [ ] Pass the repository CI contract, Android unit-test and debug-assembly jobs on the implementation commit.
+- [x] Pass the repository CI contract, Android unit-test and debug-assembly jobs on the implementation commit ([CI run](https://github.com/VireonNoctis/KeelType/actions/runs/50635745101)).
 - [ ] Smoke-test enable, selection and typing on API 26 and a current Android device, including text, email, numeric and password editors.
 - [ ] Verify TalkBack labels, display scaling, key touch targets and lifecycle changes on physical devices.
 
-**Gate:** Phase 2 is not complete until CI and physical-device checks pass and sensitive-field behaviour is confirmed on-device. This first slice is tap-only: language intelligence, personal storage and optional input modes remain later work.
+**Gate:** CI passed on API 36, but Phase 2 is not complete until physical-device checks pass and sensitive-field behaviour is confirmed on-device. This first slice is tap-only: language intelligence, personal storage and optional input modes remain later work.
 
 ## Phase 3 — Core text and language
 
