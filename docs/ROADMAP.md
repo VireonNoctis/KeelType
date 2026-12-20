@@ -55,6 +55,7 @@ The Kotlin relay is intentionally not created in Phase 1. Its protocol, identity
 - [x] Classify password and unknown fields conservatively; avoid surrounding-text reads in those fields.
 - [x] Add JVM field-policy tests for password variants, the no-personalised-learning flag and specialised/unknown editor types.
 - [x] Pass the repository CI contract, Android unit-test and debug-assembly jobs on the implementation commit ([CI run](https://github.com/VireonNoctis/KeelType/actions/runs/50635745101)).
+- [x] Publish the API 36 debug APK as a short-lived CI artifact with size and SHA-256 reporting for device verification.
 - [ ] Smoke-test enable, selection and typing on API 26 and a current Android device, including text, email, numeric and password editors.
 - [ ] Verify TalkBack labels, display scaling, key touch targets and lifecycle changes on physical devices.
 

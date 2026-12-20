@@ -82,6 +82,22 @@ jobs:
         run: |
           "$RUNNER_TEMP/gradle-9.9.1/bin/gradle" -p android :app:testDebugUnitTest :app:assembleDebug --no-daemon -Pkeeltype.compileSdk=36 -Pkeeltype.targetSdk=36
 
+      - name: Report debug APK size and checksum
+        run: |
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          printf 'debug_apk_bytes='
+          stat --format='%s' "$APK"
+          sha256sum "$APK"
+
+      - name: Upload API 36 debug APK for device verification
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: keeltype-debug-apk-api36
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Upload generated lock and wrapper files
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

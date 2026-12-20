@@ -26,6 +26,7 @@ The repository contains the Phase 1 design system and workbench plus the first P
 - [x] Build native QWERTY/symbol, shift, backspace, space, numeric/phone and editor-action keys.
 - [x] Add JVM field-policy tests and pass them in CI.
 - [x] Pass Android unit tests and debug assembly in CI on API 36.
+- [x] Publish the API 36 debug APK as a seven-day CI artifact with size and SHA-256 reporting.
 - [ ] Smoke-test install, enable, selection and editor input on physical devices.
 - [ ] Add measured APK/AAB size reporting from release artefacts.
 
